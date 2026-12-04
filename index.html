@@ -53,22 +53,27 @@
 <div class="wrap">
 
   <section class="pbar" id="pbar" aria-live="polite"></section>
-  <section class="fresh" id="fresh" aria-label="New and updated this week" hidden></section>
-
-  <section class="ruler" aria-label="Upcoming deadlines">
-    <div class="rhead"><strong>Next deadlines</strong><span id="rnote"></span></div>
-    <div class="track" id="track"></div>
+  <section class="ruler" aria-label="What's happening">
+    <div class="rhead">
+      <div class="otabs" role="tablist" aria-label="Overview">
+        <button role="tab" id="tabDl" aria-controls="panDl" aria-selected="true">Next deadlines</button>
+        <button role="tab" id="tabNew" aria-controls="fresh" aria-selected="false" tabindex="-1">New this week <i id="newN"></i></button>
+      </div>
+      <span id="rnote"></span>
+    </div>
+    <div role="tabpanel" id="panDl" aria-labelledby="tabDl"><div class="track" id="track"></div></div>
+    <div role="tabpanel" class="fresh" id="fresh" aria-labelledby="tabNew" hidden></div>
   </section>
 
   <div class="main">
     <aside class="side" id="side" aria-label="Filters">
       <div class="sheethead">Filters <button class="x" data-close-sheet aria-label="Close filters"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="grp"><h3>Quick picks</h3><div class="chips" id="quick"></div></div>
-      <div class="grp"><h3>Type</h3><div class="chips" data-f="kind"></div></div>
       <div class="grp"><h3>Who can apply</h3><div class="chips" data-f="elig"></div></div>
-      <div class="grp"><h3>Who it covers</h3><div class="chips" data-f="reach"></div></div>
-      <div class="grp"><h3>Status</h3><div class="chips" data-f="status"></div></div>
-      <div class="grp"><h3>Area</h3><div class="chips" data-f="cat"></div></div>
+      <details class="grp fold" data-fold="kind"><summary><h3>Type</h3><b class="fn"></b></summary><div class="chips" data-f="kind"></div></details>
+      <details class="grp fold" data-fold="reach"><summary><h3>Who it covers</h3><b class="fn"></b></summary><div class="chips" data-f="reach"></div></details>
+      <details class="grp fold" data-fold="status"><summary><h3>Status</h3><b class="fn"></b></summary><div class="chips" data-f="status"></div></details>
+      <details class="grp fold" data-fold="cat"><summary><h3>Area</h3><b class="fn"></b></summary><div class="chips" data-f="cat"></div></details>
       <button class="reset" id="reset"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Clear all filters</button>
       <div class="sheetfoot"><button class="cta" data-close-sheet id="showN">Show results</button></div>
     </aside>
@@ -435,6 +440,7 @@ const vIcon = v => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${VI[v
 function applyProfile() { grants.forEach(g => { g.vd = verdict(g); }); }
 const QUICK = [
   ['ldn', 'London-only funds', () => { F.reach.add('London'); F.reach.add('Borough'); }],
+  ['new', 'New this week', null],
   ['gem', 'Hidden gems', null],
   ['soon', 'Closing in 60 days', null],
   ['ind', 'For individuals', () => { F.elig.add('Individual'); F.kind.add('grant'); }],
@@ -466,6 +472,7 @@ function matches(g) {
   if (quick === 'soon' && !(g.left !== null && g.left >= 0 && g.left <= 60)) return false;
   if (quick === 'big' && g.max < 30000) return false;
   if (quick === 'gem' && !g.gem) return false;
+  if (quick === 'new' && !isFresh(g)) return false;
   return true;
 }
 
@@ -525,6 +532,7 @@ function renderFilters() {
       return `<button class="chip${F[k].has(v) ? ' on' : ''}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${F[k].has(v)}">${esc(l)}<i>${n}</i></button>`; }).join('')
       + (k === 'cat' ? `<button class="chip more" id="moreCats">${allCats ? 'Fewer' : '+' + (OPTS.cat.length - 7) + ' more'}</button>` : '');
   });
+  document.querySelectorAll('[data-fold]').forEach(d => { const n = F[d.dataset.fold].size; d.querySelector('.fn').textContent = n || ''; if (n) d.open = true; });
   $('#quick').innerHTML = QUICK.map(([id, l]) => `<button class="chip${quick === id ? ' on' : ''}" data-quick="${id}" aria-pressed="${quick === id}">${esc(l)}</button>`).join('');
 }
 
@@ -571,9 +579,14 @@ function renderRuler() {
     const nm = t => t.length > 30 ? t.replace(/ [–(].*/, '') : t;
     return `<div class="pin ${slot}" style="--x:${p}%;--c:${c}"><span class="d">${short(g.d)}</span>${gr.map(x => `<button class="n" data-open="${x.id}">${esc(nm(x.title))}</button>`).join('')}<span class="f">${g.left} days${gr.length > 1 ? ' · ' + gr.length + ' deadlines' : ' · ' + esc(g.funder)}</span></div>`; }).join('');
   $('#track').innerHTML = `<div class="axis"></div><div class="today"></div>${ticks}${pins}`;
-  $('#track').style.setProperty('--th', tiered ? '392px' : '236px');
+  $('#track').style.setProperty('--th', tiered ? '330px' : '200px');
+  /* trim empty space above/below the pins */
+  const tr = $('#track'); tr.style.marginTop = tr.style.marginBottom = '0px';
+  requestAnimationFrame(() => { const tb = tr.getBoundingClientRect(); if (!tb.height) return; const els = [...tr.children]; let top = tb.bottom, bot = tb.top;
+    els.forEach(e => { const b = e.getBoundingClientRect(); if (b.height) { top = Math.min(top, b.top); bot = Math.max(bot, b.bottom); } });
+    tr.style.marginTop = -Math.max(0, top - tb.top - 6) + 'px'; tr.style.marginBottom = -Math.max(0, tb.bottom - bot - 6) + 'px'; });
   const rolling = grants.filter(g => !g.d && g.status === 'Open' && g.kind === 'grant').length;
-  $('#rnote').textContent = `Plus ${rolling} grants open on a rolling basis, with no fixed date`;
+  dlNote = `Plus ${rolling} open on a rolling basis`; if ($('#tabDl').getAttribute('aria-selected') === 'true') $('#rnote').textContent = dlNote;
 }
 
 function funderBlock(g) {
@@ -828,13 +841,26 @@ fetch('content/about.md', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '')
 
 /* new & updated */
 function renderFresh() {
-  const xs = grants.filter(g => recent(g.added) || recent(g.changedOn)).sort((a, b) => (b.change ? 1 : 0) - (a.change ? 1 : 0) || (a.left ?? 9999) - (b.left ?? 9999));
-  const f = $('#fresh'); f.hidden = !xs.length; if (!xs.length) return;
+  const xs = grants.filter(isFresh).sort((a, b) => (b.change ? 1 : 0) - (a.change ? 1 : 0) || (a.left ?? 9999) - (b.left ?? 9999));
+  $('#tabNew').hidden = !xs.length; $('#newN').textContent = xs.length || '';
   const nn = xs.filter(g => !g.change).length, nc = xs.length - nn;
   const last = grants.map(g => g.lastChecked).filter(Boolean).sort().pop();
-  f.innerHTML = `<div class="fh"><strong>New &amp; updated this week</strong><span>${nn} new · ${nc} updated${last ? ' · last full check ' + esc(fmtD(last)) : ''}</span></div>
-    <div class="fcol-l">${xs.map(g => `<button data-open="${g.id}"><em class="nb${g.change ? ' upd' : ''}">${g.change ? 'Updated' : 'New'}</em><b>${esc(g.title)}</b><span>${esc(g.change || FT[g.fundingType] + ' · ' + g.amount)}</span></button>`).join('')}</div>`;
+  freshNote = `${nn} new · ${nc} updated${last ? ' · last checked ' + fmtD(last) : ''}`;
+  const show = xs.slice(0, 8);
+  $('#fresh').innerHTML = `<div class="fl">${show.map(g => `<button data-open="${g.id}"><em class="nb${g.change ? ' upd' : ''}">${g.change ? 'Updated' : 'New'}</em><b>${esc(g.title)}</b><span>${esc(g.change || FT[g.fundingType] + ' · ' + g.amount)}</span></button>`).join('')}${xs.length > show.length ? `<button class="fall" data-quick="new">See all ${xs.length}<span>Show every new and updated listing</span></button>` : ''}</div>`;
 }
+let freshNote = '', dlNote = '';
+const isFresh = g => recent(g.added) || recent(g.changedOn);
+function setTab(which) {
+  const nw = which === 'new';
+  $('#tabDl').setAttribute('aria-selected', !nw); $('#tabNew').setAttribute('aria-selected', nw);
+  $('#tabDl').tabIndex = nw ? -1 : 0; $('#tabNew').tabIndex = nw ? 0 : -1;
+  $('#panDl').hidden = nw; $('#fresh').hidden = !nw;
+  $('#rnote').textContent = nw ? freshNote : dlNote;
+}
+$('#tabDl').addEventListener('click', () => setTab('dl'));
+$('#tabNew').addEventListener('click', () => setTab('new'));
+$('.otabs').addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const nw = $('#tabDl').getAttribute('aria-selected') === 'true'; setTab(nw ? 'new' : 'dl'); (nw ? $('#tabNew') : $('#tabDl')).focus(); } });
 
 /* events */
 document.addEventListener('click', e => {
