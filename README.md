@@ -50,3 +50,9 @@ Unlock sends visitors on to the rest of What Does Not®. Every link carries `utm
   Tags can be `all` (shows in every listing), `funding`, or any area name used in the directory (Music, Visual Arts, Theatre & Dance, Literature, Screen, Heritage, Community, Youth, Social investment…). `python3 scripts/build.py` checks the file.
 - **Agency:** "Work with our agency", "Hire our agency" and the Get ready line go to https://whatdoesnot.agency/.
 - **Partners:** the "Partner with What Does Not®" block on About and the footer link go to https://whatdoesnot.com/ (campaign `partner`), with an email option.
+
+## Editing the site's wording
+
+Most marketing text lives in `content/copy.md`: the home page tagline and intro, the Instagram box, Get ready's intro and agency line, and the About page's impact and partnership boxes. On GitHub, open the file, click the pencil, change the text under a `## ...` heading, and commit. The site updates in a minute or two, with no build needed. Instructions are at the top of the file. About's main text stays in `content/about.md`.
+
+To make another piece of text editable, add `data-copy="some.key"` to its element in `index.html` (add `data-block` too if it should allow several paragraphs) and a matching `## some.key` section to `copy.md`.
