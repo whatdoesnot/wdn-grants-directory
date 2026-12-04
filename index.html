@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://www.wdncollective.com/">
 <meta property="og:image" content="https://www.wdncollective.com/thumb.png">
 <link rel="canonical" href="https://www.wdncollective.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"What Does Not® Unlock","url":"https://www.wdncollective.com/","publisher":{"@type":"Organization","name":"WDN Collective CIC","brand":{"@type":"Brand","name":"What Does Not®"},"url":"https://whatdoesnot.com/","sameAs":["https://www.instagram.com/whatdoesnot/","https://whatdoesnot.com/"]}}</script>
 <meta property="og:site_name" content="What Does Not® Unlock">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/wdn-mark.png">
@@ -107,6 +108,18 @@
 
     </div>
   </div>
+
+  <section class="follow" aria-labelledby="folT">
+    <div class="fol-t">
+      <p class="fol-k"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>@whatdoesnot</p>
+      <h2 id="folT">Come through the door. Stay for what's next.</h2>
+      <p>Follow What Does Not on Instagram for opportunities, projects and what's happening across the collective.</p>
+    </div>
+    <div class="fol-b">
+      <a class="abtn" href="https://www.instagram.com/whatdoesnot/" target="_blank" rel="noopener" data-out="Instagram"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>Follow on Instagram<span class="vh"> (opens in a new tab)</span></a>
+      <a class="abghost" href="https://whatdoesnot.com/?utm_source=wdn-unlock&amp;utm_medium=referral&amp;utm_campaign=directory" target="_blank" rel="noopener" data-out="WDN site">Visit whatdoesnot.com <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="vh"> (opens in a new tab)</span></a>
+    </div>
+  </section>
 </div>
 
 </div>
@@ -186,7 +199,8 @@
         </div>
       </div>
       <div class="abacts" id="abLinks">
-        <a class="abtn" href="https://whatdoesnot.com/" target="_blank" rel="noopener">Visit whatdoesnot.com <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="vh"> (opens in a new tab)</span></a>
+        <a class="abtn" href="https://whatdoesnot.com/?utm_source=wdn-unlock&amp;utm_medium=referral&amp;utm_campaign=about" target="_blank" rel="noopener" data-out="WDN site">Visit whatdoesnot.com <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="vh"> (opens in a new tab)</span></a>
+        <a class="abghost" href="https://www.instagram.com/whatdoesnot/" target="_blank" rel="noopener" data-out="Instagram"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>Follow @whatdoesnot<span class="vh"> (opens in a new tab)</span></a>
       </div>
       <p class="abattr">Delivered by WDN Collective CIC under the What Does Not® brand.</p>
     </div>
@@ -219,7 +233,10 @@
       <span class="logo">WHAT DOES NOT<sup>®</sup><small class="unl"><svg class="key" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M10.2 11.5 8.6 20h6.8l-1.6-8.5z"/></svg>Unlock</small></span>
       <p>Making funding, resources and opportunities more accessible.</p>
       <p>An initiative by What Does Not®.</p>
-      <a href="https://whatdoesnot.com/" target="_blank" rel="noopener">whatdoesnot.com<span class="vh"> (opens in a new tab)</span></a>
+      <div class="fsoc">
+        <a href="https://whatdoesnot.com/?utm_source=wdn-unlock&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener" data-out="WDN site">whatdoesnot.com<span class="vh"> (opens in a new tab)</span></a>
+        <a class="ig" href="https://www.instagram.com/whatdoesnot/" target="_blank" rel="noopener" data-out="Instagram"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>@whatdoesnot<span class="vh"> (opens in a new tab)</span></a>
+      </div>
     </div>
     <div class="fcol-r">
       <p>Listings are re-checked weekly. Each entry shows when it was last checked against the funding provider's information.</p>
@@ -906,6 +923,7 @@ document.addEventListener('click', e => {
     if (a.id === 'dLink' && cur) track('Funder click', { title: cur.title });
     else if (a.closest('#dBody') && /^https?:/.test(a.getAttribute('href') || '') && cur) track(/grantnav/.test(a.href) ? 'GrantNav click' : 'Funder click', { title: cur.title });
     else if (a.id === 'storyBtn') track('Share story');
+    else if (a.dataset.out) track(a.dataset.out, { title: (a.closest('footer') ? 'footer' : a.closest('.follow') ? 'listings' : a.closest('.about') ? 'about' : '') });
     else if ((a.getAttribute('href') || '').startsWith('mailto:')) track(/correction/.test(a.href) ? 'Report issue' : 'Contact');
   }
   const t = e.target.closest('button,[data-open]'); if (!t) return;

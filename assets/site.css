@@ -530,3 +530,20 @@ footer .logo small.unl{font-size:13px}
 .istats span{display:block;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.35}
 .istats .inote{grid-column:1/-1;font-size:12px;color:var(--mute);margin:16px 0 0}
 @media(max-width:860px){.imp{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- social ---- */
+footer .fsoc{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:4px}
+footer .fsoc a{display:inline-flex;align-items:center;gap:6px;padding:4px 0}
+footer .fsoc .ig svg{width:16px;height:16px}
+.abghost svg.i{width:18px;height:18px}
+.follow{margin:8px 0 56px;display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:20px 40px;align-items:center;border:2px solid var(--acc);border-radius:6px;padding:28px 32px;background:var(--panel)}
+.fol-k{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font:800 15px var(--poster);font-stretch:112%;color:var(--acc)}
+.follow h2{font:800 clamp(22px,2.6vw,32px)/1.08 var(--poster);font-stretch:118%;text-transform:uppercase;margin:0 0 10px;letter-spacing:-.01em}
+.follow p{margin:0;color:#cfcfcf;max-width:56ch}
+.fol-b{display:flex;flex-wrap:wrap;gap:12px}
+.follow .abtn{margin:0;background:var(--acc);color:#070707;box-shadow:5px 5px 0 var(--hot)}
+.follow .abtn:hover{box-shadow:7px 7px 0 var(--hot)}
+.follow .abghost{border-color:var(--line2);color:var(--ink);text-decoration:none}
+.follow .abghost:hover{background:var(--ink);color:#070707;border-color:var(--ink)}
+.about .abghost{text-decoration:none}
+@media(max-width:760px){.follow{grid-template-columns:minmax(0,1fr);padding:22px 20px}.fol-b a{flex:1 1 auto;justify-content:center}}
