@@ -2,7 +2,7 @@
 
 The live directory is a static site served from this GitHub repo by GitHub Pages, on the domain in `CNAME`. It is a single page (`index.html`) with the data inlined. The source of truth for the data is `grants.json` in the repo root. `scripts/build.py` validates the JSON and inlines it into the page. Pushing to `main` redeploys the site within a minute or two.
 
-Do not touch `content/about.md`: the owner edits that by hand.
+Do not touch `content/about.md`, `accessibility.html`, the footer or any legal wording: the owner manages those. Only change `lastChecked` on entries you actually re-verified.
 
 ## Each weekly run
 

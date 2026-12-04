@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility | What Does Not® Grants</title>
+<meta name="description" content="How we make the What Does Not® funding directory accessible, known limitations, and how to tell us about a problem.">
+<link rel="canonical" href="https://www.wdncollective.com/accessibility.html">
+<link rel="icon" type="image/png" href="assets/wdn-mark.png">
+<link rel="apple-touch-icon" href="assets/wdn-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="What Does Not Grants, home">WHAT DOES NOT<sup>®</sup><small>Grants</small></a>
+    <form class="srch" action="./" method="get" role="search">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input name="q" type="search" placeholder="Search grants, funders, topics" autocomplete="off" aria-label="Search grants">
+    </form>
+    <nav class="pnav" aria-label="Pages"><a href="./#find">Find funding</a><a href="./#ready">Get ready</a><a href="./#about">About</a></nav>
+    <a class="pill" id="savedBtn" href="./#saved"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="saved-l">Saved</span></a>
+  </div>
+</header>
+<main id="content" tabindex="-1">
+<div class="wrap"><div class="legalpage">
+  <h1>Accessibility</h1>
+  <p>We believe access to funding and opportunity should be as straightforward as possible.</p>
+  <p>We aim to make this funding directory accessible, inclusive and easy to use.</p>
+  <p>If you experience difficulty accessing any part of this website, or have suggestions for improving accessibility, please contact us at <a href="mailto:projects@whatdoesnot.com?subject=Accessibility%20feedback">projects@whatdoesnot.com</a>.</p>
+
+  <h2>What we aim for</h2>
+  <p>We use the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA as our target. We have not had the site independently audited, so we do not claim it fully meets that standard.</p>
+
+  <h2>What we've checked</h2>
+  <ul>
+    <li>Automated accessibility testing (axe-core, against WCAG 2.2 A and AA rules) on every page of listings, the listing detail view, the eligibility questions, Saved and this page.</li>
+    <li>Keyboard use for the main tasks (searching, filtering, opening a listing, saving and the eligibility questions): focus is clearly visible, there is a "skip to content" link, focus stays inside pop-up panels while they're open, and Escape closes them.</li>
+    <li>Text contrast, button and link labels, image descriptions and heading structure.</li>
+    <li>Layout on phone, tablet and desktop screen sizes, including that text wraps without scrolling sideways.</li>
+  </ul>
+
+  <h2>Known limitations</h2>
+  <ul>
+    <li>The deadline ticker scrolls automatically. It pauses when you hover over it or move keyboard focus into it, and stops if your device is set to reduce motion, but there is no separate pause button yet.</li>
+    <li>The deadline timeline on larger screens is a visual chart. Every deadline it shows is also in the listings, with the same details.</li>
+    <li>We have not yet tested the site with disabled users or with every screen reader.</li>
+    <li>Listings link to funders' own websites, which we don't control and which may have their own accessibility problems.</li>
+  </ul>
+
+  <p class="meta">This page was last reviewed on 4 December 2026.</p>
+</div></div>
+</main>
+
+<footer>
+  <div class="wrap fcols">
+    <div class="fcol-l">
+      <span class="logo">WHAT DOES NOT<sup>®</sup></span>
+      <p>Making funding and opportunity more accessible.</p>
+      <p>An initiative by What Does Not®.</p>
+      <a href="https://whatdoesnot.com/" target="_blank" rel="noopener">whatdoesnot.com<span class="vh"> (opens in a new tab)</span></a>
+    </div>
+    <div class="fcol-r">
+      <p>Listings are re-checked weekly. Each entry shows when it was last checked against the funding provider's information.</p>
+      <p>This directory is not exhaustive. Funding availability, eligibility criteria and deadlines may change. Always confirm the details directly with the funding provider before applying.</p>
+    </div>
+  </div>
+  <div class="wrap flegal">
+    <nav class="flinks" aria-label="Site information"><a href="accessibility.html" aria-current="page">Accessibility</a><span aria-hidden="true">·</span><a href="mailto:projects@whatdoesnot.com?subject=What%20Does%20Not%C2%AE%20Grants%20enquiry">Contact</a></nav>
+    <p class="fcopy">© <span data-year>2026</span> WDN Collective CIC.</p>
+  </div>
+</footer>
+<script>document.querySelectorAll('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
+document.querySelector('.skip').addEventListener('click', function (e) { e.preventDefault(); document.getElementById('content').focus(); });</script>
+</body>
+</html>

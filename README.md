@@ -3,7 +3,9 @@
 A free funding directory by What Does Not: grants, loans, prizes and hidden pots of money for artists, collectives, CICs, charities, small companies and individuals.
 
 ## How it works
-- The whole site is `index.html`. The funding data lives in `grants.json` and is copied into the page by `scripts/build.py`.
+- The directory is `index.html`, styled by `assets/site.css`. The funding data lives in `grants.json` and is copied into the page by `scripts/build.py`.
+- `accessibility.html` is a separate static page with the same header and footer. If you change the footer in `index.html`, change it there too.
+- Privacy Policy, Terms of Use and Cookie Policy pages are not published yet: they go live once the approved legal text is ready. Their footer links get added at the same time.
 - GitHub Pages serves this repo on the domain in `CNAME`. Anything pushed to `main` goes live within a minute or two.
 - Every Monday morning a scheduled Claude session re-checks every listing, adds new verified funds, runs `scripts/build.py` and pushes the update. The steps it follows are in `scripts/MAINTENANCE.md`.
 
