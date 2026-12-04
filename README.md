@@ -21,5 +21,5 @@ Edit `grants.json`, then run `python3 scripts/build.py` (it must print `OK`) and
 
 ## Impact form and analytics
 - **Share your story button** (About page): set `STORY_URL` near the top of the script in `index.html` to the approved feedback form link. While it's empty, the button opens an email to projects@whatdoesnot.com.
-- **Analytics:** the page calls `track()` for funder clicks, saves, eligibility checks, calendar downloads, issue reports, contact and story clicks. It does nothing until an analytics script (GoatCounter or Plausible) is added to `<head>` in `index.html` and `accessibility.html`. Adding one changes the privacy and cookie answers, so update those pages at the same time.
+- **Analytics:** GoatCounter (cookieless), dashboard at https://wdncollective.goatcounter.com. Page views include sections and listings as their own pages (`/about`, `/get-ready`, `/saved`, `/grant/<id>`). Actions are logged as events under `event/…`: funder-click, save, eligibility-checked, calendar, report-issue, contact, share-story, instagram, wdn-site. The snippet is in `<head>` of `index.html` and `accessibility.html`.
 - **About page stats** (active opportunities, funding providers, added this month) are worked out from `grants.json` every time the page loads. Nothing is typed in by hand.

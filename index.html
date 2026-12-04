@@ -19,6 +19,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<script>
+/* GoatCounter (cookieless analytics). Sections and listings live in the #hash, so report them as their own pages. */
+window.gcPath = function () { var h = location.hash, m = h.match(/^#grant-([a-z0-9-]+)$/); return m ? '/grant/' + m[1] : h === '#about' ? '/about' : (h === '#ready' || h === '#guides' || h === '#start') ? '/get-ready' : h === '#saved' ? '/saved' : location.pathname; };
+window.goatcounter = { path: function () { return window.gcPath(); } };
+</script>
+<script data-goatcounter="https://wdncollective.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -992,6 +998,8 @@ function fromHash() {
   showView(h === '#about' ? 'about' : ['#ready', '#guides', '#start'].includes(h) ? 'ready' : 'find');
 }
 window.addEventListener('hashchange', fromHash);
+let gcLast = window.gcPath();
+window.addEventListener('hashchange', () => { const pth = window.gcPath(); if (pth === gcLast) return; gcLast = pth; try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: pth }); } catch (e) {} });
 $('.skip').addEventListener('click', e => { e.preventDefault(); $('#content').focus(); scrollTo(0, 0); });
 
 $('#pClose').addEventListener('click', closeProfile);
