@@ -1,4 +1,4 @@
-# WDN Grants Directory
+# What Does Not® Unlock
 
 A free funding directory by What Does Not: grants, loans, prizes and hidden pots of money for artists, collectives, CICs, charities, small companies and individuals.
 
@@ -18,3 +18,8 @@ Only people with write access to this repo can change it.
 
 ## Changing a listing by hand
 Edit `grants.json`, then run `python3 scripts/build.py` (it must print `OK`) and commit both `grants.json` and `index.html`. Field rules are in `scripts/MAINTENANCE.md`.
+
+## Impact form and analytics
+- **Share your story button** (About page): set `STORY_URL` near the top of the script in `index.html` to the approved feedback form link. While it's empty, the button opens an email to projects@whatdoesnot.com.
+- **Analytics:** the page calls `track()` for funder clicks, saves, eligibility checks, calendar downloads, issue reports, contact and story clicks. It does nothing until an analytics script (GoatCounter or Plausible) is added to `<head>` in `index.html` and `accessibility.html`. Adding one changes the privacy and cookie answers, so update those pages at the same time.
+- **About page stats** (active opportunities, funding providers, added this month) are worked out from `grants.json` every time the page loads. Nothing is typed in by hand.
