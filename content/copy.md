@@ -55,7 +55,7 @@ Partnerships
 Partner with What Does Not®
 
 ## partner.body
-Unlock is free for everyone, and we want to keep it that way. If your organisation wants to back access to funding and opportunity for artists, collectives and community organisations, let's talk: supporting Unlock, co-hosting events and workshops, or building something together.
+Unlock is free for everyone, and we want to keep it that way. If your organisation wants to back access to funding and opportunity for artists, collectives and community organisations, let's talk about supporting What Does Not®, co-hosting events and workshops, or building something together.
 
 ## partner.note
 Partners support the work. They never influence which opportunities are listed or how they're ranked.
