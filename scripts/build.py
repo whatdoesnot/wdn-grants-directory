@@ -7,7 +7,7 @@ import json, re, sys, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA, PAGE = ROOT / 'grants.json', ROOT / 'index.html'
+DATA, PAGE, EVENTS = ROOT / 'grants.json', ROOT / 'index.html', ROOT / 'content' / 'events.json'
 
 STRUCTURES = {'charity', 'cio', 'cic_guarantee', 'cic_shares', 'ltd_nonprofit', 'ltd', 'sole_trader', 'individual', 'unincorporated'}
 STATUSES = {'Open', 'Closing soon', 'Upcoming', 'Check dates', 'Invite only'}
@@ -45,6 +45,23 @@ def validate(d):
     return errs
 
 
+def validate_events(evs):
+    """content/events.json is read by the page at runtime; this only checks it."""
+    errs = []
+    if not isinstance(evs, list): return ['events.json: must be a list']
+    for i, e in enumerate(evs):
+        t = e.get('title', f'event #{i}') if isinstance(e, dict) else f'event #{i}'
+        if not isinstance(e, dict): errs.append(f'{t}: must be an object'); continue
+        for k in ('title', 'date', 'link'):
+            if not e.get(k): errs.append(f'{t}: missing {k}')
+        try: datetime.date.fromisoformat(e.get('date', ''))
+        except ValueError: errs.append(f'{t}: date not ISO (YYYY-MM-DD)')
+        if not str(e.get('link', '')).startswith('https://'): errs.append(f'{t}: link not https')
+        if e.get('image') and not str(e['image']).startswith(('https://', 'assets/')): errs.append(f'{t}: image must be https or assets/')
+        if not isinstance(e.get('tags', []), list): errs.append(f'{t}: tags must be a list')
+    return errs
+
+
 def inline(d):
     s = PAGE.read_text()
     a = s.index('const grants = [')
@@ -56,8 +73,12 @@ def inline(d):
 if __name__ == '__main__':
     d = json.loads(DATA.read_text())
     errs = validate(d)
+    evs = json.loads(EVENTS.read_text()) if EVENTS.exists() else []
+    errs += validate_events(evs)
     if errs:
         print('\n'.join(errs)); sys.exit(1)
     inline(d)
     v = sum(1 for g in d if g['checked'])
+    up = sum(1 for e in evs if e['date'] >= datetime.date.today().isoformat())
+    print(f'Events: {len(evs)} listed, {up} upcoming.')
     print(f'OK: {len(d)} entries ({v} verified, {len(d) - v} from research sheet). {len(DATA.read_bytes()) // 1024} KB of data.')

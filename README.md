@@ -21,5 +21,32 @@ Edit `grants.json`, then run `python3 scripts/build.py` (it must print `OK`) and
 
 ## Impact form and analytics
 - **Share your story button** (About page): set `STORY_URL` near the top of the script in `index.html` to the approved feedback form link. While it's empty, the button opens an email to projects@whatdoesnot.com.
-- **Analytics:** GoatCounter (cookieless), dashboard at https://wdncollective.goatcounter.com. Page views include sections and listings as their own pages (`/about`, `/get-ready`, `/saved`, `/grant/<id>`). Actions are logged as events under `event/…`: funder-click, save, eligibility-checked, calendar, report-issue, contact, share-story, instagram, wdn-site. The snippet is in `<head>` of `index.html` and `accessibility.html`.
+- **Analytics:** GoatCounter (cookieless), dashboard at https://wdncollective.goatcounter.com. Page views include sections and listings as their own pages (`/about`, `/get-ready`, `/saved`, `/grant/<id>`). Actions are logged as events under `event/…`: funder-click, save, eligibility-checked, calendar, report-issue, contact, share-story, instagram, wdn-site, ticket-click, agency-click, partner-enquiry. For the last three, the event's title says where the click came from (nav, next-up, listing, listings, get-ready, about, footer). The snippet is in `<head>` of `index.html` and `accessibility.html`.
 - **About page stats** (active opportunities, funding providers, added this month) are worked out from `grants.json` every time the page loads. Nothing is typed in by hand.
+
+## Events, agency and partners
+
+Unlock sends visitors on to the rest of What Does Not®. Every link carries `utm_source=wdn-unlock` and is counted in GoatCounter.
+
+- **What's on:** links in the header, follow band and footer go to the Fatsoma page (https://www.fatsoma.com/p/what-does-not).
+- **Next up card:** add events to `content/events.json` to show the next one on the home page. It also shows in listings whose area matches an event tag, and on Get ready if the event is tagged `funding`. Edit the file on GitHub; it goes live without a build. Past events hide themselves. With `[]` nothing shows except the What's on links.
+
+```json
+[
+  {
+    "id": "winter-social",
+    "title": "Winter Social",
+    "date": "2027-01-20",
+    "time": "7pm",
+    "venue": "Peckham, London",
+    "pitch": "One line on why to come.",
+    "link": "https://www.fatsoma.com/e/...",
+    "image": "https://... (optional)",
+    "tags": ["funding", "Music", "Community"]
+  }
+]
+```
+
+  Tags can be `all` (shows in every listing), `funding`, or any area name used in the directory (Music, Visual Arts, Theatre & Dance, Literature, Screen, Heritage, Community, Youth, Social investment…). `python3 scripts/build.py` checks the file.
+- **Agency:** "Work with our agency", "Hire our agency" and the Get ready line go to https://whatdoesnot.agency/.
+- **Partners:** the "Partner with What Does Not®" block on About and the footer link go to https://whatdoesnot.com/ (campaign `partner`), with an email option.
