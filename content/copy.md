@@ -68,3 +68,11 @@ Partner with us
 
 ## partner.email-button
 Email us
+
+# Disclaimers (footer, About and each listing)
+
+## disclaimer.full
+What Does Not® Unlock is an independent directory. We aren't affiliated with, endorsed by or acting for any of the funders listed, and we don't assess or make decisions on applications. Listing an opportunity is not a guarantee that you're eligible or that you'll be funded, and we can't accept responsibility for funding outcomes or for decisions made using this information. Details can change at any time, so always check eligibility, deadlines and requirements with the funder before you apply.
+
+## disclaimer.short
+We're not affiliated with this funder and can't guarantee funding. Always confirm details with them before applying.

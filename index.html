@@ -31,7 +31,7 @@ window.goatcounter = { path: function () { return window.gcPath(); } };
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="What Does Not Unlock, back to top">WHAT DOES NOT<sup>®</sup><small class="unl"><svg class="key" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M10.2 11.5 8.6 20h6.8l-1.6-8.5z"/></svg>Unlock</small></a>
+    <a class="logo" href="#find" data-home aria-label="What Does Not® Unlock, home">WHAT DOES NOT<sup>®</sup><small class="unl"><svg class="key" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M10.2 11.5 8.6 20h6.8l-1.6-8.5z"/></svg>Unlock</small></a>
     <label class="srch">
       <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Search funding" autocomplete="off" aria-label="Search grants">
@@ -218,6 +218,7 @@ window.goatcounter = { path: function () { return window.gcPath(); } };
         <a class="abghost" href="https://whatdoesnot.agency/?utm_source=wdn-unlock&amp;utm_medium=referral&amp;utm_campaign=about" target="_blank" rel="noopener" data-out="Agency click" data-place="about">Work with our agency <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="vh"> (opens in a new tab)</span></a>
       </div>
       <p class="abattr">Delivered by WDN Collective CIC under the What Does Not® brand.</p>
+      <p class="abdisc" data-copy="disclaimer.full">What Does Not® Unlock is an independent directory. We aren't affiliated with, endorsed by or acting for any of the funders listed, and we don't assess or make decisions on applications. Listing an opportunity is not a guarantee that you're eligible or that you'll be funded, and we can't accept responsibility for funding outcomes or for decisions made using this information. Details can change at any time, so always check eligibility, deadlines and requirements with the funder before you apply.</p>
     </div>
   </div>
 </section>
@@ -263,7 +264,7 @@ window.goatcounter = { path: function () { return window.gcPath(); } };
 <footer>
   <div class="wrap fcols">
     <div class="fcol-l">
-      <span class="logo">WHAT DOES NOT<sup>®</sup><small class="unl"><svg class="key" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M10.2 11.5 8.6 20h6.8l-1.6-8.5z"/></svg>Unlock</small></span>
+      <a class="logo" href="#find" data-home aria-label="What Does Not® Unlock, home">WHAT DOES NOT<sup>®</sup><small class="unl"><svg class="key" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M10.2 11.5 8.6 20h6.8l-1.6-8.5z"/></svg>Unlock</small></a>
       <p>Making funding, resources and opportunities more accessible.</p>
       <p>An initiative by What Does Not®.</p>
       <div class="fmore">
@@ -281,7 +282,7 @@ window.goatcounter = { path: function () { return window.gcPath(); } };
     </div>
     <div class="fcol-r">
       <p>Listings are re-checked weekly. Each entry shows when it was last checked against the funding provider's information.</p>
-      <p>This directory is not exhaustive. Funding availability, eligibility criteria and deadlines may change. Always confirm the details directly with the funding provider before applying.</p>
+      <p data-copy="disclaimer.full">What Does Not® Unlock is an independent directory. We aren't affiliated with, endorsed by or acting for any of the funders listed, and we don't assess or make decisions on applications. Listing an opportunity is not a guarantee that you're eligible or that you'll be funded, and we can't accept responsibility for funding outcomes or for decisions made using this information. Details can change at any time, so always check eligibility, deadlines and requirements with the funder before you apply.</p>
       <div class="ftools"><button class="pill" data-suggest="suggest">Suggest a fund</button><button class="pill" data-suggest="report">Report outdated info</button></div>
     </div>
   </div>
@@ -299,7 +300,7 @@ window.goatcounter = { path: function () { return window.gcPath(); } };
   </div>
   <div class="dbody" id="dBody"></div>
   <div class="dfoot">
-    <p class="ddisc">Funding details may change. Always confirm eligibility, deadlines and application requirements directly with the funding provider.</p>
+    <p class="ddisc" data-copy="disclaimer.short">We're not affiliated with this funder and can't guarantee funding. Always confirm details with them before applying.</p>
     <a class="cta" id="dLink" target="_blank" rel="noopener"><span id="dLinkT">View funding opportunity</span> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="vh"> (opens in a new tab)</span></a>
     <button class="pill" id="dCopy" style="height:48px" aria-label="Copy link"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span class="cpl">Copy link</span></button>
   </div>
@@ -613,7 +614,7 @@ function renderPipe(list) {
   const rows = list.slice().sort((a, b) => STAGES.findIndex(x => x[0] === stage(a.id)) - STAGES.findIndex(x => x[0] === stage(b.id)) || (a.left ?? 9999) - (b.left ?? 9999));
   return `<div class="pipe">
     <div class="phead"><div class="pcount">${STAGES.map(([k, l]) => `<span><b>${n[k]}</b>${l}</span>`).join('')}</div>
-    <div class="pbtns"><button class="pill" data-ics="saved">Add deadlines to calendar</button><button class="pill" id="copyPipe">Copy summary</button></div></div>
+    <div class="pbtns"><button class="pill" data-ics="saved">Add deadlines to calendar</button><button class="pill" id="copyPipe">Copy summary</button><button class="pill" id="shareSaved">Share or move my list</button></div></div>
     ${rows.map(g => { const d = dueInfo(g), st = stage(g.id); return `<div class="prow" data-st="${st}">
       <div class="pt"><button data-open="${g.id}">${esc(g.title)}</button><span class="pf">${esc(g.funder)} · ${esc(g.amount)}</span></div>
       <span class="due ${d.c}">${esc(d.t)}</span>
@@ -764,7 +765,7 @@ function closeAll() {
 function syncSave() { const on = saved.has(cur.id); $('#dSave').innerHTML = ICON_SAVE + (on ? 'Saved' : 'Save for later'); $('#dSave').classList.toggle('on', on); $('#dSave').setAttribute('aria-pressed', on); }
 function toggleSave(id) {
   const add = !saved.has(id); add ? saved.add(id) : saved.delete(id);
-  store.set('wdn-saved-v2', [...saved]); if (add) track('Save', { title: (grants.find(x => x.id === id) || {}).title }); toast(add ? 'Saved for later' : 'Removed from saved'); render(); if (cur) syncSave();
+  store.set('wdn-saved-v2', [...saved]); if (add) track('Save', { title: (grants.find(x => x.id === id) || {}).title }); toast(add ? (saved.size === 1 ? 'Saved for later · kept in this browser' : 'Saved for later') : 'Removed from saved'); render(); if (cur) syncSave();
 }
 let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1600); }
 
@@ -1058,6 +1059,7 @@ document.addEventListener('click', e => {
   if (t.id === 'cClear') { cmp.clear(); renderTray(); render(); return; }
   if (t.dataset.ics) { saveIcs(t.dataset.ics); return; }
   if (t.id === 'copyPipe') { copyText(pipeText(), 'Pipeline summary copied'); return; }
+  if (t.id === 'shareSaved') { copyText(location.origin + location.pathname + '#saved=' + [...saved].join(','), 'Link copied. Open it on another device to add these'); track('Share saved'); return; }
   if (t.dataset.suggest) { openSuggest(t.dataset.suggest, t.dataset.for); return; }
   if (t.id === 'pClear') { setProfile(null); toast('Answers cleared'); return; }
   if (t.id === 'moreCats') { allCats = !allCats; renderFilters(); return; }
@@ -1073,6 +1075,12 @@ document.addEventListener('click', e => {
 $('#q').addEventListener('input', e => { q = e.target.value.trim(); page = 1; if (view !== 'find') { location.hash = 'find'; } render(); });
 $('#sort').addEventListener('change', e => { sort = e.target.value; page = 1; store.set('wdn-sort', sort); render(); });
 $('#uncT').addEventListener('click', () => { hideUnc = !hideUnc; store.set('wdn-hide-unc', hideUnc); page = 1; render(); });
+document.querySelectorAll('[data-home]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); closeAll(); document.querySelectorAll('.modal.on').forEach(closeModal);
+  for (const k in F) F[k].clear(); q = ''; $('#q').value = ''; quick = null; onlySaved = false; page = 1; hideUnc = false; store.set('wdn-hide-unc', false);
+  if (location.hash !== '#find') { try { history.pushState(null, '', location.pathname + location.search + '#find'); } catch (err) {} }
+  showView('find'); render(); setTab('dl'); scrollTo({ top: 0, behavior: 'instant' });
+}));
 $('#savedBtn').addEventListener('click', () => { onlySaved = !onlySaved; page = 1; if (view !== 'find') location.hash = 'find'; render(); });
 $('#reset').addEventListener('click', clearAll);
 $('#emptyReset').addEventListener('click', clearAll);
@@ -1111,6 +1119,10 @@ function showView(v) {
 function fromHash() {
   const h = location.hash;
   if (h === '#check') { showView('find'); openProfile(); return; }
+  const sm = h.match(/^#saved=([a-z0-9,-]+)$/);
+  if (sm) { const ids = sm[1].split(',').filter(id => grants.some(g => g.id === id) && !saved.has(id)); ids.forEach(id => saved.add(id)); store.set('wdn-saved-v2', [...saved]);
+    try { history.replaceState(null, '', location.pathname + location.search + '#saved'); } catch (e) {}
+    toast(ids.length ? `Added ${ids.length} to your saved list` : 'Already in your saved list'); onlySaved = true; page = 1; showView('find'); render(); scrollTo(0, 0); return; }
   if (h === '#saved') { onlySaved = true; page = 1; showView('find'); render(); scrollTo(0, 0); return; }
   const m = h.match(/^#grant-([a-z0-9-]+)$/); if (m) { if (view !== 'find') showView('find'); openGrant(m[1]); return; }
   if (cur) closeAll();

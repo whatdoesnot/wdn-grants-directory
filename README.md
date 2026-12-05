@@ -56,3 +56,9 @@ Unlock sends visitors on to the rest of What Does Not®. Every link carries `utm
 Most marketing text lives in `content/copy.md`: the home page tagline and intro, the Instagram box, Get ready's intro and agency line, and the About page's impact and partnership boxes. On GitHub, open the file, click the pencil, change the text under a `## ...` heading, and commit. The site updates in a minute or two, with no build needed. Instructions are at the top of the file. About's main text stays in `content/about.md`.
 
 To make another piece of text editable, add `data-copy="some.key"` to its element in `index.html` (add `data-block` too if it should allow several paragraphs) and a matching `## some.key` section to `copy.md`.
+
+## Saved lists and share links
+
+Saved lists live in the visitor's own browser (no accounts). In Saved, "Share or move my list" copies a link like `https://www.wdncollective.com/#saved=fund-a,fund-b`. Opening it on another device adds those listings to that browser's Saved list. The link holds only listing ids, nothing personal.
+
+The disclaimers in the footer, About and each listing are in `content/copy.md` (`disclaimer.full`, `disclaimer.short`).
