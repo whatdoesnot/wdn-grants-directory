@@ -634,3 +634,10 @@ footer .fmore a{display:inline-block;padding:4px 0}
 .abr .abdisc{font-size:13px;line-height:1.5;color:#2b2b2b;margin:10px 0 0;max-width:60ch}
 .pnote2{margin:4px 0 14px;font-size:13px;color:var(--mute)}
 footer a.logo{text-decoration:none;color:inherit}
+.welcome{background:var(--acc);color:#070707}
+.wel{display:flex;align-items:center;gap:12px 18px;padding-block:10px;flex-wrap:wrap}
+.wel p{margin:0;flex:1 1 280px;font-size:15px}
+.wfol{font-weight:700;color:#070707;background:#070707;color:var(--acc);padding:8px 14px;border-radius:4px;text-decoration:none;white-space:nowrap}
+.wx{display:grid;place-items:center;width:36px;height:36px;border-radius:4px;background:none;color:#070707;cursor:pointer}
+.wx .i{width:18px;height:18px}
+.welcome .vh{position:absolute}

@@ -76,3 +76,12 @@ What Does Not® Unlock is an independent directory. We aren't affiliated with, e
 
 ## disclaimer.short
 We're not affiliated with this funder and can't guarantee funding. Always confirm details with them before applying.
+
+# Sharing
+
+## share.signoff
+Found on What Does Not® Unlock, a free directory of funding, resources and opportunities. Re-checked every week.
+🔓 wdncollective.com · 📸 Instagram: @whatdoesnot
+
+## share.welcome
+Someone shared this with you from **What Does Not® Unlock**, a free funding directory.

@@ -62,3 +62,7 @@ To make another piece of text editable, add `data-copy="some.key"` to its elemen
 Saved lists live in the visitor's own browser (no accounts). In Saved, "Share or move my list" copies a link like `https://www.wdncollective.com/#saved=fund-a,fund-b`. Opening it on another device adds those listings to that browser's Saved list. The link holds only listing ids, nothing personal.
 
 The disclaimers in the footer, About and each listing are in `content/copy.md` (`disclaimer.full`, `disclaimer.short`).
+
+## Branded sharing
+
+The listing "Share" button and Saved's "Share or move my list" open the phone's share sheet (or copy on desktop). Shared text links back to the listing on Unlock with `?s=share` and ends with the sign-off in `content/copy.md` (`share.signoff`). Copy summary and calendar files carry the sign-off too. Visitors arriving from a shared link see a dismissible welcome strip with a Follow @whatdoesnot button (`share.welcome`). GoatCounter events: share-listing, share-saved; arrivals show as `?s=share` visits, and follows from the strip are instagram events titled shared-welcome.

@@ -7,7 +7,7 @@
 <meta name="description" content="Making funding, resources and opportunities more accessible. A free directory of grants, funding and opportunities for artists, collectives, CICs, charities, small businesses and individuals, by What Does Not®.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Everyone deserves a way in. | What Does Not® Unlock">
-<meta property="og:description" content="What's possible shouldn't be inaccessible. Grants, funding and opportunities in one place. Free to use and share.">
+<meta property="og:description" content="What's possible shouldn't be inaccessible. Free funding, resources and opportunities in one place, re-checked weekly. By What Does Not® · @whatdoesnot">
 <meta property="og:url" content="https://www.wdncollective.com/">
 <meta property="og:image" content="https://www.wdncollective.com/thumb.png">
 <link rel="canonical" href="https://www.wdncollective.com/">
@@ -44,6 +44,13 @@ window.goatcounter = { path: function () { return window.gcPath(); } };
   </div>
 </header>
 <main id="content" tabindex="-1">
+<div class="welcome" id="welcome" hidden>
+  <div class="wrap wel">
+    <p><span aria-hidden="true">🔓</span> <span data-copy="share.welcome">Someone shared this with you from <strong>What Does Not® Unlock</strong>, a free funding directory.</span></p>
+    <a class="wfol" href="https://www.instagram.com/whatdoesnot/" target="_blank" rel="noopener" data-out="Instagram" data-place="shared-welcome">Follow @whatdoesnot<span class="vh"> (opens in a new tab)</span></a>
+    <button class="wx" id="welX" aria-label="Close message"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
 <div class="view" id="v-find">
 
 <div class="wrap">
@@ -302,7 +309,7 @@ window.goatcounter = { path: function () { return window.gcPath(); } };
   <div class="dfoot">
     <p class="ddisc" data-copy="disclaimer.short">We're not affiliated with this funder and can't guarantee funding. Always confirm details with them before applying.</p>
     <a class="cta" id="dLink" target="_blank" rel="noopener"><span id="dLinkT">View funding opportunity</span> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="vh"> (opens in a new tab)</span></a>
-    <button class="pill" id="dCopy" style="height:48px" aria-label="Copy link"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span class="cpl">Copy link</span></button>
+    <button class="pill" id="dCopy" style="height:48px" aria-label="Share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span class="cpl">Share</span></button>
   </div>
 </aside>
 <div class="modal" id="pmodal" role="dialog" aria-modal="true" aria-labelledby="pTitle" aria-hidden="true">
@@ -625,7 +632,7 @@ function renderPipe(list) {
 }
 function pipeText() {
   const list = grants.filter(g => saved.has(g.id));
-  return 'My funding pipeline (What Does Not® Unlock)\n\n' + STAGES.map(([k, l]) => { const xs = list.filter(g => stage(g.id) === k); return xs.length ? l.toUpperCase() + '\n' + xs.map(g => `- ${g.title} (${g.funder}) · ${g.amount} · ${g.d ? 'Deadline ' + g.d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : g.deadline}${pipe[g.id] && pipe[g.id].note ? '\n  Notes: ' + pipe[g.id].note : ''}\n  ${g.link}`).join('\n') + '\n' : ''; }).filter(Boolean).join('\n');
+  return 'My funding pipeline (What Does Not® Unlock)\n\n' + STAGES.map(([k, l]) => { const xs = list.filter(g => stage(g.id) === k); return xs.length ? l.toUpperCase() + '\n' + xs.map(g => `- ${g.title} (${g.funder}) · ${g.amount} · ${g.d ? 'Deadline ' + g.d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : g.deadline}${pipe[g.id] && pipe[g.id].note ? '\n  Notes: ' + pipe[g.id].note : ''}\n  ${g.link}`).join('\n') + '\n' : ''; }).filter(Boolean).join('\n') + '\n\n' + signoff();
 }
 
 function renderFilters() {
@@ -827,7 +834,7 @@ function icsFor(list) {
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//What Does Not//Unlock//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Funding deadlines'];
   list.forEach(g => L.push('BEGIN:VEVENT', 'UID:' + g.id + '-' + ymd(g.d) + '@wdn-grants', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + ymd(g.d), 'DTEND;VALUE=DATE:' + ymd(new Date(g.d.getTime() + DAY * 1.5)).slice(0, 8),
-    'SUMMARY:' + ei('Deadline: ' + g.title), 'DESCRIPTION:' + ei(g.funder + ' · ' + g.amount + '\n' + g.deadline + '\nCheck the funder\'s site for the exact closing time.\n' + g.link), 'URL:' + g.link,
+    'SUMMARY:' + ei('Deadline: ' + g.title), 'DESCRIPTION:' + ei(g.funder + ' · ' + g.amount + '\n' + g.deadline + '\nCheck the funder\'s site for the exact closing time.\n' + g.link + '\n\nFound on What Does Not® Unlock · wdncollective.com · @whatdoesnot'), 'URL:' + g.link,
     'BEGIN:VALARM', 'TRIGGER:-P7D', 'ACTION:DISPLAY', 'DESCRIPTION:' + ei('One week to go: ' + g.title), 'END:VALARM', 'END:VEVENT'));
   L.push('END:VCALENDAR');
   return L.map(fold).join('\r\n') + '\r\n';
@@ -996,12 +1003,22 @@ fetch('content/events.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : 
   renderEvents();
 }).catch(() => {});
 
+/* Sign-off added to everything people share (editable as share.signoff in content/copy.md). */
+const COPY = {};
+const SIGNOFF = 'Found on What Does Not® Unlock, a free directory of funding, resources and opportunities. Re-checked every week.\n🔓 wdncollective.com · 📸 Instagram: @whatdoesnot';
+const signoff = () => (COPY['share.signoff'] || []).join('\n').trim() || SIGNOFF;
+const SITE = 'https://www.wdncollective.com/';
+async function shareOut(title, text, url, ok, ev) {
+  track(ev);
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title, text: text + '\n\n' + signoff(), url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  copyText(text + '\n' + url + '\n\n' + signoff(), ok);
+}
 /* Editable copy: content/copy.md. Each "## key" heading matches an element with data-copy="key".
    Missing or empty sections keep the built-in text. Supports **bold** and [link text](https://...). */
 const inlineMd = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
   .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+|mailto:[^\s)]+|#[\w-]+)\)/g, (m, a, h) => `<a href="${h}"${h.startsWith('https:') ? ' target="_blank" rel="noopener"' : ''}>${a}${h.startsWith('https:') ? NEWTAB : ''}</a>`);
 function paintCopy(md) {
-  const secs = {}; let key = null;
+  const secs = COPY; let key = null;
   String(md).replace(/\r/g, '').replace(/<!--[\s\S]*?-->/g, '').split('\n').forEach(l => {
     const h = l.match(/^##\s+([\w.-]+)\s*$/);
     if (h) { key = h[1]; secs[key] = []; } else if (/^#\s/.test(l)) key = null; else if (key) secs[key].push(l);
@@ -1059,7 +1076,7 @@ document.addEventListener('click', e => {
   if (t.id === 'cClear') { cmp.clear(); renderTray(); render(); return; }
   if (t.dataset.ics) { saveIcs(t.dataset.ics); return; }
   if (t.id === 'copyPipe') { copyText(pipeText(), 'Pipeline summary copied'); return; }
-  if (t.id === 'shareSaved') { copyText(location.origin + location.pathname + '#saved=' + [...saved].join(','), 'Link copied. Open it on another device to add these'); track('Share saved'); return; }
+  if (t.id === 'shareSaved') { shareOut('My funding shortlist', `Here's my funding shortlist from What Does Not® Unlock (${saved.size} ${saved.size === 1 ? 'opportunity' : 'opportunities'}). Open the link to see them or add them to your own list:`, SITE + '?s=share#saved=' + [...saved].join(','), 'Link copied. Open it on another device to add these', 'Share saved'); return; }
   if (t.dataset.suggest) { openSuggest(t.dataset.suggest, t.dataset.for); return; }
   if (t.id === 'pClear') { setProfile(null); toast('Answers cleared'); return; }
   if (t.id === 'moreCats') { allCats = !allCats; renderFilters(); return; }
@@ -1088,7 +1105,9 @@ $('#fbtn').addEventListener('click', () => { $('#side').classList.add('on'); $('
 $('#scrim').addEventListener('click', closeAll);
 $('#dClose').addEventListener('click', closeAll);
 $('#dSave').addEventListener('click', () => cur && toggleSave(cur.id));
-$('#dCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(cur.title + ' (' + cur.funder + '): ' + cur.link); toast('Link copied'); } catch (e) { toast('Copy failed: ' + cur.link); } });
+$('#dCopy').addEventListener('click', () => { const g = cur; if (!g) return;
+  const due = g.d ? 'Deadline ' + fmtD(g.date) : dueInfo(g).t;
+  shareOut(g.title, `${g.title} (${g.funder})\n${g.amount} · ${due}`, SITE + '?s=share#grant-' + g.id, 'Copied with a link to the listing', 'Share listing'); });
 $('#lucky').addEventListener('click', () => { const pool = grants.filter(matches); const src = pool.length ? pool : grants; openGrant(src[Math.floor(Math.random() * src.length)].id); });
 document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#q').focus(); $('#q').select(); }
@@ -1129,6 +1148,9 @@ function fromHash() {
   showView(h === '#about' ? 'about' : ['#ready', '#guides', '#start'].includes(h) ? 'ready' : 'find');
 }
 window.addEventListener('hashchange', fromHash);
+/* Welcome strip for visitors arriving from a shared link (?s=share). Shown once per visit, nothing stored. */
+if (new URLSearchParams(location.search).get('s') === 'share') $('#welcome').hidden = false;
+$('#welX').addEventListener('click', () => { $('#welcome').hidden = true; });
 let gcLast = window.gcPath();
 window.addEventListener('hashchange', () => { const pth = window.gcPath(); if (pth === gcLast) return; gcLast = pth; try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: pth }); } catch (e) {} });
 $('.skip').addEventListener('click', e => { e.preventDefault(); $('#content').focus(); scrollTo(0, 0); });
