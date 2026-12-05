@@ -594,6 +594,7 @@ function sorted(list) {
   return list.slice().sort(by[sort === 'match' && !P ? 'deadline' : sort]);
 }
 
+const ICON_SHARE = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>';
 const ICON_SAVE = '<svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 
 function card(g) {
@@ -605,7 +606,7 @@ function card(g) {
   /* skip the deadline line when it only repeats the status pill */
   const dlTxt = /^(rolling|always open|ongoing|any time|year-round)[^·]*$/i.test(g.deadline.trim()) && /Rolling|Open|Available/.test(d.t) ? '' : g.deadline;
   return `<article class="card${v && v.v === 'no' ? ' dim' : ''}">
-    <div class="chd"><span class="chl">${badge}${v ? `<span class="vd ${v.v}">${vIcon(v.v)}${VL[v.v]}</span>` : ''}${unconfirmed(g) ? `<span class="unk" title="${g.checked ? 'Dates or round not confirmed yet. Check with the funder before you plan around it.' : 'Not yet verified against the funder. Check with them first.'}">${g.checked ? 'Unconfirmed' : 'Unverified'}</span>` : ''}<span>${esc(g.cat)}${g.kind !== 'grant' ? ' · ' + esc(LABEL[g.kind]) : ''}</span></span><button class="save${on ? ' on' : ''}" data-save="${g.id}" aria-pressed="${on}" aria-label="${on ? 'Remove from saved' : 'Save'} ${esc(g.title)}">${ICON_SAVE}</button></div>
+    <div class="chd"><span class="chl">${badge}${v ? `<span class="vd ${v.v}">${vIcon(v.v)}${VL[v.v]}</span>` : ''}${unconfirmed(g) ? `<span class="unk" title="${g.checked ? 'Dates or round not confirmed yet. Check with the funder before you plan around it.' : 'Not yet verified against the funder. Check with them first.'}">${g.checked ? 'Unconfirmed' : 'Unverified'}</span>` : ''}<span>${esc(g.cat)}${g.kind !== 'grant' ? ' · ' + esc(LABEL[g.kind]) : ''}</span></span><span class="cbtns"><button class="save shr" data-share="${g.id}" aria-label="Share ${esc(g.title)}">${ICON_SHARE}</button><button class="save${on ? ' on' : ''}" data-save="${g.id}" aria-pressed="${on}" aria-label="${on ? 'Remove from saved' : 'Save'} ${esc(g.title)}">${ICON_SAVE}</button></span></div>
     <h2><button data-open="${g.id}">${esc(g.title)}</button></h2>
     <div class="fu">${esc(g.funder)}</div>
     <div class="tags">${g.reach === 'London' || g.reach === 'Borough' ? `<span class="ldn">${esc(g.reach === 'Borough' ? g.area : 'London')}</span>` : `<span>${esc(LABEL[g.reach])}</span>`}${g.gem ? '<span class="gem" title="A small or little-known pot you won\'t find in most directories">Hidden gem</span>' : ''}${g.elig.slice(0, 4).map(e => `<span>${esc(e)}</span>`).join('')}</div>
@@ -1081,6 +1082,7 @@ document.addEventListener('click', e => {
   if (t.id === 'pClear') { setProfile(null); toast('Answers cleared'); return; }
   if (t.id === 'moreCats') { allCats = !allCats; renderFilters(); return; }
   if (t.dataset.page) { page = +t.dataset.page; render(); const top = $('.bar').getBoundingClientRect().top + scrollY - 84; scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
+  if (t.dataset.share) { shareGrant(byId(t.dataset.share)); return; }
   if (t.dataset.save) { toggleSave(t.dataset.save); return; }
   if (t.dataset.open) { document.querySelectorAll('.modal.on').forEach(closeModal); openGrant(t.dataset.open); return; }
   if (t.dataset.k) { page = 1; const s = F[t.dataset.k], v = t.dataset.v; s.has(v) ? s.delete(v) : s.add(v); quick = null; render(); return; }
@@ -1105,9 +1107,10 @@ $('#fbtn').addEventListener('click', () => { $('#side').classList.add('on'); $('
 $('#scrim').addEventListener('click', closeAll);
 $('#dClose').addEventListener('click', closeAll);
 $('#dSave').addEventListener('click', () => cur && toggleSave(cur.id));
-$('#dCopy').addEventListener('click', () => { const g = cur; if (!g) return;
+function shareGrant(g, place) { if (!g) return;
   const due = g.d ? 'Deadline ' + fmtD(g.date) : dueInfo(g).t;
-  shareOut(g.title, `${g.title} (${g.funder})\n${g.amount} · ${due}`, SITE + '?s=share#grant-' + g.id, 'Copied with a link to the listing', 'Share listing'); });
+  shareOut(g.title, `${g.title} (${g.funder})\n${g.amount} · ${due}`, SITE + '?s=share#grant-' + g.id, 'Copied with a link to the listing', 'Share listing'); }
+$('#dCopy').addEventListener('click', () => shareGrant(cur));
 $('#lucky').addEventListener('click', () => { const pool = grants.filter(matches); const src = pool.length ? pool : grants; openGrant(src[Math.floor(Math.random() * src.length)].id); });
 document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#q').focus(); $('#q').select(); }

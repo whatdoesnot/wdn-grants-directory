@@ -641,3 +641,6 @@ footer a.logo{text-decoration:none;color:inherit}
 .wx{display:grid;place-items:center;width:36px;height:36px;border-radius:4px;background:none;color:#070707;cursor:pointer}
 .wx .i{width:18px;height:18px}
 .welcome .vh{position:absolute}
+.cbtns{display:flex;align-items:center;gap:2px;margin:-8px -8px -8px 0}
+.cbtns .save{margin:0}
+.save.shr:hover{color:var(--acc)}
