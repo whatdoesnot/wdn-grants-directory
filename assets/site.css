@@ -597,3 +597,36 @@ footer .fmore a{display:inline-block;padding:4px 0}
 @media(max-width:420px){.pnav a{font-size:13px;padding:8px 4px}.pnav a.ext .i{display:none}}
 .evc:not(.big) .abtn{background:var(--acc);color:#070707;box-shadow:4px 4px 0 var(--hot)}
 @media(min-width:761px){.follow{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.follow .fol-b{justify-content:flex-start}.follow .fol-b .abtn{flex:1 1 100%;justify-content:center}.follow .fol-b .abghost{flex:1 1 auto;justify-content:center}}
+.count .unc{font:500 13px Inter,system-ui,sans-serif;color:var(--mute);background:none;border:1px solid var(--line2);border-radius:999px;padding:5px 11px;margin-left:8px;cursor:pointer;vertical-align:middle;min-height:28px}
+.count .unc:hover{color:var(--ink);border-color:var(--ink)}
+
+/* ---- review fixes, Dec 2026 ---- */
+.eyebrow{font:600 14px/1.2 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.eyebrow svg.key{width:24px;height:24px;padding:5px;fill:none;stroke:currentColor;stroke-width:2;color:#070707}
+.otabs .sm{display:none}
+.tmore{display:none}
+.saved-mode .hero,.saved-mode .ticker,.saved-mode .ruler,.saved-mode .pbar,.saved-mode .nextup{display:none!important}
+.savedT{margin:32px 0 8px}
+@media(max-width:700px){
+  .hero .hstats{display:none}
+  .pbar:not(.set){gap:12px;padding:14px 16px}
+  .pbar:not(.set) p{display:none}
+  .pbar:not(.set) h2{font-size:17px}
+  .otabs .lg{display:none}.otabs .sm{display:inline}
+  .track:not(.all) .pin:nth-child(n+4 of .pin){display:none}
+  .tmore:not([hidden]){display:block;width:100%;margin:10px 0 0;padding:10px;border:1px solid var(--line2);border-radius:4px;background:none;color:var(--ink);font-weight:600;cursor:pointer}
+}
+.money{flex-wrap:nowrap;align-items:flex-start}
+.money .amt{flex:1 1 auto}
+.money .due{flex:none;margin-top:2px}
+.dl .ck{color:var(--mute)}
+.tags .gem{background:none;color:#ff6b88;border:1px solid #ff6b88;font-weight:600}
+.tags .gem::before{content:"✦ ";font-size:.9em}
+@media(max-width:360px){.money{flex-wrap:wrap}}
+.otabs:has(#tabNew[hidden]){background:none;border:0;padding:0}
+.otabs:has(#tabNew[hidden]) #tabDl{background:none;color:var(--ink);padding-left:0;cursor:default}
+@media(max-width:700px){
+  .eyebrow{font-size:11px;letter-spacing:.06em;margin-bottom:16px}
+  .eyebrow svg.key{width:20px;height:20px;padding:4px}
+  .hero .hbtns{display:none}
+}

@@ -65,7 +65,7 @@
   ],
   "reach": "England",
   "area": "England (incl. London)",
-  "cat": "Individual Development",
+  "cat": "Personal development",
   "desc": "Supports individual creative and cultural practitioners to take focused time that creates a meaningful shift in their practice. For development, not for delivering projects.",
   "how": "Via the Arts Council grants system when Round 25 opens. Details expected by March 2027.",
   "link": "https://www.artscouncil.org.uk/dycp",
@@ -248,7 +248,7 @@
   ],
   "reach": "England",
   "area": "England",
-  "cat": "Directory",
+  "cat": "Funding finders",
   "desc": "Gateway to every current Arts Council England funding programme, including Project Grants and time-limited funds.",
   "how": "Start at the funding pages and follow the programme that matches your activity.",
   "link": "https://www.artscouncil.org.uk/funding",
@@ -879,7 +879,8 @@
   "lastChecked": "2026-12-04",
   "source": "https://garfieldweston.org",
   "condition": "",
-  "boroughs": []
+  "boroughs": [],
+  "amountShort": "Under £100,000 (regular)"
  },
  {
   "title": "Paul Hamlyn Foundation – Awards for Artists",
@@ -1317,7 +1318,8 @@
   "lastChecked": "2026-12-04",
   "source": "https://www.heritagefund.org.uk/funding",
   "condition": "your project has a clear heritage focus",
-  "boroughs": []
+  "boroughs": [],
+  "amountShort": "£10,000 – £10m"
  },
  {
   "title": "Amazon Regional Creatives Fund",
@@ -1334,7 +1336,7 @@
   ],
   "reach": "UK",
   "area": "UK",
-  "cat": "Skills & Access",
+  "cat": "Personal development",
   "desc": "For charities, CIOs and CICs already running creative-industry upskilling projects that widen access for underserved groups. Includes pro-bono mentoring from Amazon staff. Not for new start-ups.",
   "how": "Applications open via Amazon's UK community pages. Email regionalcreativesfund@amazon.com with questions.",
   "link": "https://www.aboutamazon.co.uk/news/community/amazon-regional-creatives-fund",
@@ -1360,7 +1362,8 @@
   "lastChecked": "2026-12-04",
   "source": "https://www.aboutamazon.co.uk/news/community/amazon-regional-creatives-fund",
   "condition": "you already run an established creative-industry upskilling project",
-  "boroughs": []
+  "boroughs": [],
+  "amountShort": "Up to £30,000"
  },
  {
   "title": "BBC Children in Need",
@@ -1427,7 +1430,7 @@
   ],
   "reach": "UK",
   "area": "UK + international partners",
-  "cat": "International",
+  "cat": "Arts & Culture",
   "desc": "Grants for new international collaborations between UK artists or organisations and partners overseas. Maximum amounts vary by partner country.",
   "how": "Apply when the annual call opens (the 2026 call opened 17 June).",
   "link": "https://arts.britishcouncil.org/connections-through-culture",
@@ -1457,7 +1460,8 @@
   "lastChecked": "2026-12-04",
   "source": "https://arts.britishcouncil.org/connections-through-culture",
   "condition": "",
-  "boroughs": []
+  "boroughs": [],
+  "amountShort": "About £5,000 – £15,000"
  },
  {
   "title": "Churchill Fellowship",
@@ -1473,7 +1477,7 @@
   ],
   "reach": "UK",
   "area": "UK",
-  "cat": "Individual Development",
+  "cat": "Personal development",
   "desc": "Funds UK citizens aged 18+ to travel overseas and research solutions to a challenge facing the UK, including in the arts and communities.",
   "how": "Applications usually open in early September and close in October or November.",
   "link": "https://www.churchillfellowship.org",
@@ -1513,7 +1517,7 @@
   ],
   "reach": "UK",
   "area": "UK",
-  "cat": "Individual Development",
+  "cat": "Personal development",
   "desc": "Leadership development for people working in culture, from short courses to the flagship fellowship.",
   "how": "Check the programmes page for current intakes.",
   "link": "https://www.cloreleadership.org",
@@ -1756,7 +1760,7 @@
   ],
   "reach": "UK",
   "area": "UK",
-  "cat": "Directory",
+  "cat": "Funding finders",
   "desc": "The UK sector body for dance, signposting funding and opportunities for dance artists and companies.",
   "how": "Check One Dance UK's opportunities and funding listings.",
   "link": "https://www.onedanceuk.org",
@@ -1843,7 +1847,7 @@
   ],
   "reach": "UK",
   "area": "UK",
-  "cat": "Crowdfunding",
+  "cat": "Enterprise & other support",
   "desc": "Run a crowdfunding campaign and unlock match funding from partner funds, often regional or themed.",
   "how": "Browse Crowdfunder's live match funds and check eligibility before launching.",
   "link": "https://www.crowdfunder.co.uk",
@@ -1892,7 +1896,7 @@
   ],
   "reach": "UK",
   "area": "Local areas",
-  "cat": "Directory",
+  "cat": "Funding finders",
   "desc": "Almost every area has a community foundation running small, accessible grants, often with good success rates for modest asks.",
   "how": "Find your local community foundation and sign up to its grants bulletin.",
   "link": "https://www.ukcommunityfoundations.org",
@@ -1988,7 +1992,7 @@
   "reach": "Other nations",
   "area": "Wales",
   "cat": "Arts & Culture",
-  "desc": "Funding for artists and organisations in Wales.",
+  "desc": "Arts Council of Wales funds artists, creative practitioners and arts organisations based in Wales. Its Create programme covers project funding: small grants are open on a rolling basis and larger grants have set deadlines through the year.",
   "how": "Check the Arts Council of Wales funding pages.",
   "link": "https://arts.wales",
   "checked": true,
@@ -2036,7 +2040,7 @@
   "reach": "Other nations",
   "area": "Northern Ireland",
   "cat": "Arts & Culture",
-  "desc": "Funding for artists and organisations in Northern Ireland.",
+  "desc": "Arts Council of Northern Ireland funds artists and arts organisations based in Northern Ireland. For individuals, its Artists Programme gives project awards (£3,000 – £10,000 in 2026/27) and travel awards, in yearly rounds.",
   "how": "Check the Arts Council of Northern Ireland funding pages.",
   "link": "https://artscouncil-ni.org",
   "checked": true,
@@ -2084,7 +2088,7 @@
   ],
   "reach": "London",
   "area": "London",
-  "cat": "Directory",
+  "cat": "Funding finders",
   "desc": "The GLA's official list of current grants from the Mayor of London. The best single place to monitor new London funding.",
   "how": "Browse and filter on London.gov.uk. Check back regularly.",
   "link": "https://www.london.gov.uk/find-grant",
@@ -2130,7 +2134,7 @@
   ],
   "reach": "London",
   "area": "Designated London zones",
-  "cat": "Workspace & Enterprise",
+  "cat": "Enterprise & other support",
   "desc": "Workspace, business support and networks for artists and creative businesses in designated zones (e.g. Hackney Wick, Tower Hamlets, Croydon).",
   "how": "Contact your local Creative Enterprise Zone, or start at the Mayor of London culture pages.",
   "link": "https://www.london.gov.uk/programmes-strategies/arts-and-culture/creative-enterprise-zones",
@@ -2742,7 +2746,7 @@
   ],
   "reach": "London",
   "area": "London",
-  "cat": "Workspace & Enterprise",
+  "cat": "Enterprise & other support",
   "desc": "Secures long-term affordable studio and workspace for London artists and creative practitioners.",
   "how": "Check the website for available spaces and partner studio providers.",
   "link": "https://creativelandtrust.org",
@@ -2781,7 +2785,7 @@
   ],
   "reach": "London",
   "area": "London",
-  "cat": "Workspace & Enterprise",
+  "cat": "Enterprise & other support",
   "desc": "Long-standing provider of affordable artist studios, with residency and award programmes.",
   "how": "Join the studio waiting list and check current residency calls.",
   "link": "https://acme.org.uk",
@@ -2826,7 +2830,7 @@
   ],
   "reach": "UK",
   "area": "UK",
-  "cat": "Business growth",
+  "cat": "Enterprise & other support",
   "desc": "Government-backed unsecured personal loans to start or grow a young business, with 12 months of free mentoring. Partners can each borrow up to £25,000 (up to £100,000 per business).",
   "how": "Apply online through a Start Up Loans delivery partner. You need a business plan, a 12-month cash-flow forecast and a personal budget, and you must pass a credit check.",
   "link": "https://www.gov.uk/apply-start-up-loan",
@@ -2846,7 +2850,8 @@
   "source": "https://www.gov.uk/apply-start-up-loan",
   "condition": "your business is young enough and you pass a credit check (it is a loan you repay)",
   "boroughs": [],
-  "added": "2026-12-04"
+  "added": "2026-12-04",
+  "amountShort": "£500 – £25,000 loan"
  },
  {
   "title": "Reach Fund",
@@ -3030,7 +3035,8 @@
   "source": "https://www.the-sse.org",
   "condition": "",
   "boroughs": [],
-  "added": "2026-12-04"
+  "added": "2026-12-04",
+  "amountShort": "Up to £24,000"
  },
  {
   "title": "SSE – London Growth & Resilience Programme",
@@ -3078,7 +3084,8 @@
   "source": "https://www.the-sse.org",
   "condition": "",
   "boroughs": [],
-  "added": "2026-12-04"
+  "added": "2026-12-04",
+  "amountShort": "£4,000 – £7,000 + match"
  },
  {
   "title": "SSE – Trading for Good: Social Enterprise Start Up",
@@ -3127,7 +3134,8 @@
   "source": "https://www.the-sse.org/courses/trading-for-good-social-enterprise-start-up/",
   "condition": "",
   "boroughs": [],
-  "added": "2026-12-04"
+  "added": "2026-12-04",
+  "amountShort": "Up to £4,000"
  },
  {
   "title": "Creative industry tax reliefs (theatre, orchestra, exhibitions, film, games)",
@@ -3152,7 +3160,7 @@
   ],
   "reach": "UK",
   "area": "UK",
-  "cat": "Tax relief",
+  "cat": "Enterprise & other support",
   "desc": "Companies producing theatre, orchestral concerts, museum and gallery exhibitions, film, TV or games can claim back a share of qualifying production costs through Corporation Tax. Charities usually claim via a trading subsidiary.",
   "how": "Claim in your company tax return with the CT600P supplementary page (required from 6 April 2026). Talk to an accountant who knows the relief.",
   "link": "https://www.gov.uk/guidance/corporation-tax-creative-industry-tax-reliefs",
@@ -3172,7 +3180,8 @@
   "source": "https://www.gov.uk/guidance/corporation-tax-creative-industry-tax-reliefs",
   "condition": "your company produces qualifying theatre, concerts, exhibitions, film, TV or games and pays Corporation Tax",
   "boroughs": [],
-  "added": "2026-12-04"
+  "added": "2026-12-04",
+  "amountShort": "Relief of 40–45%"
  },
  {
   "title": "Unlimited – Awards for disabled artists",
@@ -3376,7 +3385,7 @@
   ],
   "reach": "UK",
   "area": "UK",
-  "cat": "In-kind",
+  "cat": "Enterprise & other support",
   "desc": "Free Google search advertising for registered charities, to drive donations, bookings and volunteers.",
   "how": "Join Google for Nonprofits (validated by TechSoup UK / Charity Digital), then apply for Ad Grants.",
   "link": "https://www.google.co.uk/grants/",
@@ -3396,7 +3405,8 @@
   "source": "https://www.google.co.uk/grants/",
   "condition": "you are a registered charity validated through Google for Nonprofits",
   "boroughs": [],
-  "added": "2026-12-04"
+  "added": "2026-12-04",
+  "amountShort": "£7,000/month in ads"
  },
  {
   "title": "GOV.UK Find a Grant",
@@ -3428,7 +3438,7 @@
   ],
   "reach": "UK",
   "area": "UK",
-  "cat": "Directory",
+  "cat": "Funding finders",
   "desc": "The official search for every central government grant, mandatory for government-funded schemes.",
   "how": "Search and filter by who can apply and location.",
   "link": "https://www.find-government-grants.service.gov.uk",
@@ -3473,7 +3483,7 @@
   ],
   "reach": "UK",
   "area": "UK",
-  "cat": "Directory",
+  "cat": "Funding finders",
   "desc": "A large free funder database with a category for social enterprises and CICs. Good for widening a search once you've used this directory.",
   "how": "Free account needed.",
   "link": "https://www.charityexcellence.co.uk/free-grant-funding-finder-directory/",
@@ -3523,7 +3533,7 @@
   ],
   "reach": "UK",
   "area": "UK",
-  "cat": "Directory",
+  "cat": "Funding finders",
   "desc": "Search what funders have actually funded: past grants, amounts and recipients. Use it to check a funder backs organisations like yours before you apply.",
   "how": "Search by funder, recipient, place or keyword, and download results as CSV.",
   "link": "https://grantnav.threesixtygiving.org",
@@ -3628,7 +3638,8 @@
   "source": "https://www.lloydsbankfoundation.org.uk/funding/",
   "condition": "your work tackles a complex social issue in an open themed fund",
   "boroughs": [],
-  "added": "2026-12-04"
+  "added": "2026-12-04",
+  "amountShort": "Up to £200,000"
  },
  {
   "kind": "grant",
@@ -4360,7 +4371,7 @@
   ],
   "reach": "UK",
   "area": "UK",
-  "cat": "Business growth",
+  "cat": "Enterprise & other support",
   "desc": "Starting Up Awards up to £8,000; Scaling Up Awards up to £18,000. Money plus a year of support for people starting or growing a venture that does social good. You apply as a person, not an organisation, and Scaling Up can cover your own living costs.",
   "how": "Use the eligibility checker on UnLtd's site, then apply when the window opens.",
   "link": "https://www.unltd.org.uk/awards",

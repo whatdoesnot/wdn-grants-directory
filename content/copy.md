@@ -10,6 +10,9 @@ HOW TO EDIT THIS FILE
 
 # Home page
 
+## hero.eyebrow
+Free funding directory · re-checked weekly
+
 ## hero.tagline
 What's possible shouldn't be inaccessible.
 
