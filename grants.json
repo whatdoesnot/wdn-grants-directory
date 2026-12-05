@@ -2167,8 +2167,8 @@
   "funder": "Haringey Culture Collective (London Borough of Culture 2027)",
   "amount": "£700 – £40,000",
   "max": 40000,
-  "deadline": "Rounds run through London Borough of Culture (May 2027 – May 2028)",
-  "date": null,
+  "deadline": "Round 3: 23 Nov 2026 – 4 Jan 2027 · Round 4 from March 2027",
+  "date": "2027-01-04",
   "status": "Open",
   "kind": "grant",
   "elig": [
@@ -2185,7 +2185,7 @@
   "how": "Check Haringey's London Borough of Culture pages for the current round, or email culture@haringey.gov.uk.",
   "link": "https://www.haringey.gov.uk/lboc27",
   "checked": true,
-  "note": "The programme is confirmed by third-party listings, but round dates and amounts were not on an official page. Confirm the current round.",
+  "note": "Haringey-based artists, collectives and grassroots groups only.",
   "structures": [
    "charity",
    "cic_guarantee",
@@ -2207,10 +2207,12 @@
   "matchRequired": false,
   "incomeMax": null,
   "openTrusting": null,
-  "lastChecked": "2026-12-04",
-  "source": "https://www.haringey.gov.uk/lboc27",
+  "lastChecked": "2026-12-05",
+  "source": "https://www.haringeycollective.com/news-and-programmes/applications-for-haringey-unearthed-grants-are-now-open",
   "condition": "",
-  "boroughs": []
+  "boroughs": [],
+  "change": "Round 3 open until 4 January 2027",
+  "changedOn": "2026-12-05"
  },
  {
   "title": "Tower Hamlets – Mayor's Community Grants Programme 2027–31",
@@ -4430,5 +4432,337 @@
   "source": "https://www.rbkc.gov.uk/leisure-and-culture/arts-and-culture/arts-grants-scheme",
   "effort": 1,
   "effortWhy": "Short council form."
+ },
+ {
+  "kind": "grant",
+  "fundingType": "grant",
+  "checked": true,
+  "structureNote": "",
+  "effortWhy": "Short council form for one-off projects.",
+  "decisionWeeks": null,
+  "matchRequired": false,
+  "incomeMax": null,
+  "openTrusting": null,
+  "lastChecked": "2026-12-05",
+  "condition": "your project is based in Brent and has a climate or environmental focus",
+  "boroughs": [
+   "Brent"
+  ],
+  "added": "2026-12-05",
+  "note": "Projects must be based in Brent. Projects that are only tree planting aren't funded.",
+  "needs": [
+   "project"
+  ],
+  "date": null,
+  "title": "Brent – Together Towards Zero Grant",
+  "funder": "Brent Council",
+  "amount": "Up to £5,000",
+  "max": 5000,
+  "deadline": "Round 5 open since 15 June 2026 · runs to spring 2027 or until funds run out",
+  "status": "Open",
+  "elig": [
+   "Individual",
+   "Community group",
+   "CIC",
+   "Charity"
+  ],
+  "reach": "Borough",
+  "area": "Brent",
+  "cat": "Community",
+  "desc": "One-off grants for Brent residents, groups and organisations running projects that tackle the climate and ecological emergency while improving local neighbourhoods. Creative and community projects can fit if they have a clear climate angle.",
+  "how": "Apply on Brent Council's Together Towards Zero page. Read the round 5 guidance notes first. One award per funding round.",
+  "link": "https://www.brent.gov.uk/neighbourhoods-and-communities/community-funding-and-support/brent-together-towards-zero-grant",
+  "structures": [
+   "charity",
+   "cic_guarantee",
+   "cic_shares",
+   "cio",
+   "ltd_nonprofit",
+   "unincorporated",
+   "individual",
+   "sole_trader"
+  ],
+  "effort": 1,
+  "gem": true,
+  "source": "https://www.brent.gov.uk/neighbourhoods-and-communities/community-funding-and-support/brent-together-towards-zero-grant"
+ },
+ {
+  "kind": "grant",
+  "fundingType": "grant",
+  "checked": true,
+  "structureNote": "",
+  "effortWhy": "",
+  "decisionWeeks": null,
+  "matchRequired": false,
+  "incomeMax": null,
+  "openTrusting": null,
+  "lastChecked": "2026-12-05",
+  "condition": "you are a small charity based in Lambeth or Southwark",
+  "boroughs": [
+   "Lambeth",
+   "Southwark"
+  ],
+  "added": "2026-12-05",
+  "note": "Third-party listings say organisations need an income between £25,000 and £350,000 and to be Black-led. Confirm on the trust's own criteria.",
+  "needs": [
+   "core"
+  ],
+  "date": null,
+  "title": "Peter Minet Trust – Open Fund",
+  "funder": "The Peter Minet Trust",
+  "amount": "£25,000 a year for 3 years (unrestricted)",
+  "amountShort": "£25,000 a year × 3",
+  "max": 75000,
+  "deadline": "Last round closed 25 Sep 2025 · next round not yet announced",
+  "status": "Check dates",
+  "elig": [
+   "Charity"
+  ],
+  "reach": "Borough",
+  "area": "Lambeth & Southwark",
+  "cat": "Organisational / Core",
+  "desc": "Unrestricted, multi-year partnership funding for small, local charities based in Lambeth and Southwark. Its 2025–2028 strategy prioritises equitable funding for Black-led organisations.",
+  "how": "Watch the trust's news page for the next Open Fund round and read its FAQ before applying.",
+  "link": "https://www.peterminet.org.uk/news",
+  "structures": [
+   "charity",
+   "cio"
+  ],
+  "effort": 2,
+  "gem": true,
+  "source": "https://www.peterminet.org.uk/news"
+ },
+ {
+  "kind": "grant",
+  "fundingType": "grant",
+  "checked": true,
+  "structureNote": "",
+  "effortWhy": "",
+  "decisionWeeks": null,
+  "matchRequired": false,
+  "incomeMax": null,
+  "openTrusting": null,
+  "lastChecked": "2026-12-05",
+  "condition": "you have lived in Lambeth for at least a year and are on a low income",
+  "boroughs": [
+   "Lambeth"
+  ],
+  "added": "2026-12-05",
+  "note": "You must have lived in Lambeth for at least a year (exceptions possible) and be on a low income.",
+  "needs": [
+   "development"
+  ],
+  "date": null,
+  "title": "Walcot Foundation – grants for Lambeth residents",
+  "funder": "Walcot Foundation",
+  "amount": "Course-related costs (varies)",
+  "max": 0,
+  "deadline": "2026/27 window not confirmed · contact the foundation",
+  "status": "Check dates",
+  "elig": [
+   "Individual"
+  ],
+  "reach": "Borough",
+  "area": "Lambeth",
+  "cat": "Personal development",
+  "desc": "Educational grants for long-term, low-income Lambeth residents to cover course-related costs of study after school, including creative courses.",
+  "how": "Read the 2026 guidance notes on the individuals page, then email grants@walcotfoundation.org.uk or call 020 7735 1925 to check the current window. Decisions usually take about six weeks.",
+  "link": "https://www.walcotfoundation.org.uk/individuals.html",
+  "structures": [
+   "individual"
+  ],
+  "effort": 2,
+  "gem": true,
+  "source": "https://www.walcotfoundation.org.uk/individuals.html"
+ },
+ {
+  "kind": "grant",
+  "fundingType": "grant",
+  "checked": true,
+  "structureNote": "",
+  "effortWhy": "",
+  "decisionWeeks": null,
+  "matchRequired": false,
+  "incomeMax": null,
+  "openTrusting": null,
+  "lastChecked": "2026-12-05",
+  "condition": "your organisation runs the Jack Petchey Achievement Award Scheme",
+  "boroughs": [],
+  "added": "2026-12-05",
+  "note": "You must be running the Achievement Award Scheme.",
+  "needs": [
+   "capital"
+  ],
+  "date": null,
+  "title": "Jack Petchey Foundation – Places & Spaces Fund",
+  "funder": "Jack Petchey Foundation",
+  "amount": "£5,000 – £25,000",
+  "max": 25000,
+  "deadline": "Year one closed 6 July 2026 · year two expected 2027",
+  "status": "Upcoming",
+  "elig": [
+   "Charity",
+   "CIC",
+   "Community group"
+  ],
+  "reach": "London",
+  "area": "London & Essex",
+  "cat": "Youth",
+  "desc": "Grants to improve the spaces where young people spend their time, for youth organisations and uniformed groups across London and Essex.",
+  "how": "Check the fund page and FAQ for the year two opening. Only organisations running the Jack Petchey Achievement Award Scheme can apply.",
+  "link": "https://www.jackpetcheyfoundation.org.uk/jack-petchey-places-spaces-fund/",
+  "structures": [
+   "charity",
+   "cic_guarantee",
+   "cic_shares",
+   "cio",
+   "ltd_nonprofit",
+   "unincorporated"
+  ],
+  "effort": 2,
+  "source": "https://www.jackpetcheyfoundation.org.uk/jack-petchey-places-spaces-fund/"
+ },
+ {
+  "kind": "support",
+  "fundingType": "inkind",
+  "checked": true,
+  "structureNote": "",
+  "effortWhy": "",
+  "decisionWeeks": null,
+  "matchRequired": false,
+  "incomeMax": null,
+  "openTrusting": null,
+  "lastChecked": "2026-12-05",
+  "condition": "",
+  "boroughs": [
+   "Richmond upon Thames"
+  ],
+  "added": "2026-12-05",
+  "note": "Space and support, not a cash grant.",
+  "needs": [
+   "development"
+  ],
+  "date": null,
+  "title": "Richmond – Artists Make Space 2026–27",
+  "funder": "London Borough of Richmond upon Thames",
+  "amount": "Space and residency (in kind)",
+  "max": 0,
+  "deadline": "No deadline published · email to ask",
+  "status": "Check dates",
+  "elig": [
+   "Creatives",
+   "Individual"
+  ],
+  "reach": "Borough",
+  "area": "Richmond upon Thames",
+  "cat": "Visual Arts",
+  "desc": "A council residency programme giving artists space to make work, with priority for people who live, work or study in Richmond.",
+  "how": "Read the Artists Make Space page and email artsinfo@richmond.gov.uk.",
+  "link": "https://www.richmond.gov.uk/services/arts/arts_development/artists_make_space_2026_27",
+  "structures": [
+   "individual",
+   "sole_trader"
+  ],
+  "effort": 1,
+  "source": "https://www.richmond.gov.uk/services/arts/arts_development/artists_make_space_2026_27"
+ },
+ {
+  "kind": "grant",
+  "fundingType": "grant",
+  "checked": true,
+  "structureNote": "",
+  "effortWhy": "",
+  "decisionWeeks": null,
+  "matchRequired": false,
+  "incomeMax": null,
+  "openTrusting": null,
+  "lastChecked": "2026-12-05",
+  "condition": "",
+  "boroughs": [
+   "Merton"
+  ],
+  "added": "2026-12-05",
+  "note": "",
+  "needs": [
+   "project"
+  ],
+  "date": null,
+  "title": "Merton – Culture and Heritage Grants",
+  "funder": "Merton Council",
+  "amount": "Up to £10,000",
+  "max": 10000,
+  "deadline": "Final 2026 round closed 9 Oct 2026 · next round not announced",
+  "status": "Check dates",
+  "elig": [
+   "Creatives",
+   "CIC",
+   "Charity",
+   "Community group"
+  ],
+  "reach": "Borough",
+  "area": "Merton",
+  "cat": "Arts & Culture",
+  "desc": "Council grants for culture and heritage projects in Merton.",
+  "how": "Watch the We Are Merton culture and heritage grants page for the next round.",
+  "link": "https://www.merton.gov.uk/wearemerton/culture-and-heritage-grants",
+  "structures": [
+   "charity",
+   "cic_guarantee",
+   "cic_shares",
+   "cio",
+   "ltd_nonprofit",
+   "unincorporated"
+  ],
+  "effort": 2,
+  "source": "https://www.merton.gov.uk/wearemerton/culture-and-heritage-grants"
+ },
+ {
+  "kind": "grant",
+  "fundingType": "grant",
+  "checked": true,
+  "structureNote": "",
+  "effortWhy": "",
+  "decisionWeeks": null,
+  "matchRequired": false,
+  "incomeMax": null,
+  "openTrusting": null,
+  "lastChecked": "2026-12-05",
+  "condition": "",
+  "boroughs": [
+   "Wandsworth"
+  ],
+  "added": "2026-12-05",
+  "note": "The council paused new applications while it waits for the Spending Review outcome.",
+  "needs": [
+   "project"
+  ],
+  "date": null,
+  "title": "Wandsworth Grant Fund – Innovation & Growth",
+  "funder": "Wandsworth Council",
+  "amount": "£500 – £10,000",
+  "max": 10000,
+  "deadline": "Applications paused pending the Spending Review",
+  "status": "Check dates",
+  "elig": [
+   "Charity",
+   "CIC",
+   "Community group"
+  ],
+  "reach": "Borough",
+  "area": "Wandsworth",
+  "cat": "Community",
+  "desc": "Grants for single projects of up to 12 months that respond to new local issues or scale up existing approaches. It's the route to a first Wandsworth Grant Fund award. You don't have to be based in Wandsworth, but the project must benefit its residents.",
+  "how": "Check the Wandsworth Grant Fund page for when applications reopen, or email wgf@wandsworth.gov.uk (020 8871 5802).",
+  "link": "https://www.wandsworth.gov.uk/leisure-and-culture/volunteering/support-for-voluntary-community-sector/grants-for-the-community-and-voluntary-sector/wandsworth-grant-fund/",
+  "structures": [
+   "charity",
+   "cic_guarantee",
+   "cic_shares",
+   "cio",
+   "ltd_nonprofit",
+   "unincorporated"
+  ],
+  "effort": 2,
+  "source": "https://www.wandsworth.gov.uk/leisure-and-culture/volunteering/support-for-voluntary-community-sector/grants-for-the-community-and-voluntary-sector/wandsworth-grant-fund/"
  }
 ]

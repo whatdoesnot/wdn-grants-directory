@@ -7,22 +7,23 @@ Do not touch `content/about.md`, `content/events.json`, `content/copy.md`, `acce
 ## Each weekly run
 
 1. Clone the repo and work on `main`. build.py expects `grants.json` and `index.html` in its parent folder, which is the repo root.
-2. Re-check every entry against current information, using web search and the funder's own pages where you can reach them:
+2. **Start with the unconfirmed listings.** Entries with status "Check dates" or `checked: false` are shown on the site with an "Unconfirmed" or "Unverified" label. Each week, try to confirm as many as you can: set the right status (Open, Closing soon, Upcoming, Invite only), put the next round's timing in `deadline` and `date`, and set `checked: true` once verified against the funder's own page. Never guess dates to clear the label. In the summary, list how many are still unconfirmed and which ones changed.
+3. Then re-check every other entry against current information, using web search and the funder's own pages where you can reach them:
    - Is it still running? Is the status right (Open / Closing soon / Upcoming / Check dates / Invite only)?
    - Is the deadline or round right? `date` is the ISO closing date, or null if it's rolling or not yet announced.
    - Are the amount and the eligibility right?
    - Set `lastChecked` to today on every entry you checked. Set `checked: true` once it's confirmed against a reliable source, and update `source` to that URL.
-3. When an entry changes in a way an applicant would care about (it opened, closed, has a new deadline, a new amount, or was paused), set `change` to a short plain-English line (under 70 characters) and `changedOn` to today.
-4. Add new opportunities only once you've verified them, with every required field filled in (copy the shape of an existing entry). Set `added` to today. Priorities, in order:
+4. When an entry changes in a way an applicant would care about (it opened, closed, has a new deadline, a new amount, or was paused), set `change` to a short plain-English line (under 70 characters) and `changedOn` to today.
+5. Add new opportunities only once you've verified them, with every required field filled in (copy the shape of an existing entry). Set `added` to today (this drives the NEW badge and "New this week"). If `amount` is long, also add `amountShort` (up to 28 characters) for the cards. Priorities, in order:
    - money that isn't a grant (loans, match funding, prizes, in-kind, tax reliefs)
    - funds for individuals
    - London borough schemes with a confirmed live call
    - core and capacity funders that accept CICs
-5. Never invent or guess dates or amounts. If you can't confirm something, set `status` to "Check dates" and say why in `note`.
-6. Remove an entry only if the programme has ended for good. Mention every removal in the summary.
-7. Run `python3 scripts/build.py`. It must print `OK`. Fix any validation errors it reports.
-8. Commit `grants.json` and `index.html` together with a message like `Weekly re-check YYYY-MM-DD: N changed, N added`, and push to `main`. Then check the live site loads.
-9. Write a short summary:
+6. Never invent or guess dates or amounts. If you can't confirm something, set `status` to "Check dates" and say why in `note`.
+7. Remove an entry only if the programme has ended for good. Mention every removal in the summary.
+8. Run `python3 scripts/build.py`. It must print `OK`. Fix any validation errors it reports.
+9. Commit `grants.json` and `index.html` together with a message like `Weekly re-check YYYY-MM-DD: N changed, N added`, and push to `main`. Then check the live site loads.
+10. Write a short summary:
    - counts of entries checked, changed, added and removed
    - deadlines in the next 30 days
    - anything you couldn't verify
