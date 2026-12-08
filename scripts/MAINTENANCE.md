@@ -50,3 +50,10 @@ Optional fields:
 - `note`: text
 - `added`, `change`, `changedOn`: as described above
 - `gem`: true for small or little-known pots you won't find in most directories (shown as "Hidden gem", with its own quick pick). Keep adding these: livery companies, borough Giving schemes, Neighbourhood CIL, artform benevolent funds and travel bursaries.
+
+## First Monday of each month: "Unlock in numbers"
+
+After the weekly re-check, if today is the first Monday of the month:
+1. Run `python3 scripts/report.py` (it reports on last month).
+2. If it works, commit `reports/YYYY-MM.md` with the message `Unlock in numbers YYYY-MM` and push to `main`, and put the headline figures and the PR line in your summary.
+3. If it fails because the GoatCounter API can't be reached or the key is missing, don't retry or work around it: say so in the summary so the owner can add the key or allow `wdncollective.goatcounter.com`.

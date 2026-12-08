@@ -66,3 +66,26 @@ The disclaimers in the footer, About and each listing are in `content/copy.md` (
 ## Branded sharing
 
 The listing "Share" button and Saved's "Share or move my list" open the phone's share sheet (or copy on desktop). Shared text links back to the listing on Unlock with `?s=share` and ends with the sign-off in `content/copy.md` (`share.signoff`). Copy summary and calendar files carry the sign-off too. Visitors arriving from a shared link see a dismissible welcome strip with a Follow @whatdoesnot button (`share.welcome`). GoatCounter events: share-listing, share-saved; arrivals show as `?s=share` visits, and follows from the strip are instagram events titled shared-welcome.
+
+## Usage data for PR
+
+Everything is counted anonymously in GoatCounter (https://wdncollective.goatcounter.com): no cookies, no accounts, no personal data.
+
+**Tag every link you post** so each promotion shows up separately under Campaigns or Referrers: add `?ref=` and a short name.
+- Instagram bio: `https://www.wdncollective.com/?ref=ig-bio`
+- A post or story: `?ref=ig-post-jan`
+- Newsletter: `?ref=newsletter-jan`
+- A partner or press piece: `?ref=partner-name` / `?ref=press-name`
+
+**What's counted** (events appear as `event/...`):
+| Event | Use it for |
+|---|---|
+| funder-click, funder-area/…, funder-reach/london, funder-value/… | "People clicked through to funders X times, Y% London funds" |
+| eligibility-checked, profile/…, profile-where/…, profile-focus/…, profile-need/… | "4 in 10 users are individual artists" (only from answers people choose to give) |
+| pulse/yes, pulse/notyet, pulse/no | "8 in 10 people found something to apply for": a one-tap question shown once, on a later visit after someone clicks through to a funder |
+| search/… | What people look for (and what's missing) |
+| quick/…, filter/… | Which quick picks and filters get used |
+| save, share-listing, share-saved, calendar | Engagement |
+| instagram, ticket-click, agency-click, partner-enquiry | Traffic sent to the rest of What Does Not® |
+
+**Monthly report:** `python3 scripts/report.py 2027-01` writes `reports/2027-01.md`, an "Unlock in numbers" summary with headline figures and a ready-to-use PR line. It needs a read-only GoatCounter API key (GoatCounter → Settings → API → "Read statistics"), saved as a network secret for `wdncollective.goatcounter.com` in the cloud environment. Click-throughs are visits to funders, not applications or awards, so word PR claims accordingly.

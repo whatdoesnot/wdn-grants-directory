@@ -644,3 +644,12 @@ footer a.logo{text-decoration:none;color:inherit}
 .cbtns{display:flex;align-items:center;gap:2px;margin:-8px -8px -8px 0}
 .cbtns .save{margin:0}
 .save.shr:hover{color:var(--acc)}
+.pulse{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin:0 0 24px;padding:14px 18px;border:2px solid var(--acc);border-radius:6px;background:var(--panel)}
+.pulse[hidden]{display:none}
+.pulse p{margin:0;flex:1 1 260px;font-weight:600}
+.pulse p a{color:var(--acc)}
+.pulse .pbtn{display:flex;gap:8px;flex-wrap:wrap}
+.pulse .pbtn button{min-height:40px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.pulse .pbtn button:hover{border-color:var(--acc)}
+.pulse .wx{color:var(--mute)}
+.pulse{position:relative;padding-right:52px}.pulse .wx{position:absolute;top:8px;right:8px}

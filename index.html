@@ -84,6 +84,11 @@ window.goatcounter = { path: function () { return window.gcPath(); } };
     <div role="tabpanel" class="fresh" id="fresh" aria-labelledby="tabNew" hidden></div>
   </section>
   <section class="nextup" id="nextUp" aria-labelledby="nuT" hidden></section>
+  <section class="pulse" id="pulse" aria-labelledby="pulseQ" hidden>
+    <p id="pulseQ" data-copy="pulse.question">Quick one: did Unlock help you find something to apply for?</p>
+    <div class="pbtn"><button data-pulse="yes">👍 Yes</button><button data-pulse="notyet">🤔 Not yet</button><button data-pulse="no">👎 No</button></div>
+    <button class="wx" data-pulse="dismissed" aria-label="Close question"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </section>
 
   <div class="main">
     <aside class="side" id="side" aria-label="Filters">
@@ -505,7 +510,17 @@ function track(name, props) {
     if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'event/' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), title: props && props.title ? props.title : name, event: true });
     else if (window.plausible) window.plausible(name, props ? { props } : undefined);
   } catch (e) {}
-} // WDN contact email for suggestions; when set, the suggest form also offers an email link
+}
+/* Anonymous counts for PR ("Unlock in numbers"). Paths look like event/profile/cic. Nothing personal is sent. */
+const slug = x => String(x).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'none';
+function tev(path, title) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'event/' + path, title: title || path, event: true }); } catch (e) {} }
+const band = n => !n ? 'not-stated' : n < 5000 ? 'under-5k' : n < 25000 ? '5k-25k' : n < 100000 ? '25k-100k' : '100k-plus';
+function funderStats(g) {
+  tev('funder-area/' + slug(g.cat), g.cat);
+  tev('funder-reach/' + (g.reach === 'London' || g.reach === 'Borough' ? 'london' : slug(g.reach)), g.reach);
+  tev('funder-value/' + band(g.max), g.amount);
+  const pl = store.get('wdn-pulse', {}); if (!pl.done && !pl.clicked) store.set('wdn-pulse', { clicked: new Date().toISOString().slice(0, 10) });
+}
 const EFF = ['', 'Light', 'Medium', 'Heavy'];
 const effBars = n => `<span class="bars e${n}" aria-hidden="true"><i></i><i></i><i></i></span>`;
 const ago = s => s ? (today - parse(s)) / DAY : 1e9;
@@ -813,7 +828,9 @@ function closeProfile() {
   if (pFocus) pFocus.focus();
 }
 function setProfile(p) {
-  P = p; store.set('wdn-profile', p); track('Eligibility checked', { title: P.s || '' }); applyProfile();
+  P = p; store.set('wdn-profile', p); track('Eligibility checked', { title: P.s || '' });
+  if (p) { tev('profile/' + slug(p.s), SL[p.s] || p.s); tev('profile-where/' + (BOROUGHS.includes(p.loc) ? 'london' : slug(p.loc || 'not-stated')), p.loc); (p.cats || []).forEach(c => tev('profile-focus/' + slug(c), c)); (p.needs || []).forEach(n => tev('profile-need/' + slug(n), n)); }
+  applyProfile();
   if (p) { sort = 'match'; $('#sort').value = 'match'; }
   else if (sort === 'match') { sort = 'deadline'; $('#sort').value = 'deadline'; }
   page = 1; renderPbar(); render(); renderReady();
@@ -1064,7 +1081,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a');
   if (a) {
     if (a.dataset.out) track(a.dataset.out, { title: a.dataset.place || (a.closest('footer') ? 'footer' : a.closest('.follow') ? 'listings' : a.closest('.about') ? 'about' : '') });
-    else if (a.id === 'dLink' && cur) track('Funder click', { title: cur.title });
+    else if (a.id === 'dLink' && cur) { track('Funder click', { title: cur.title }); funderStats(cur); }
     else if (a.closest('#dBody') && /^https?:/.test(a.getAttribute('href') || '') && cur) track(/grantnav/.test(a.href) ? 'GrantNav click' : 'Funder click', { title: cur.title });
     else if (a.id === 'storyBtn') track('Share story');
     else if ((a.getAttribute('href') || '').startsWith('mailto:')) track(/correction/.test(a.href) ? 'Report issue' : 'Contact');
@@ -1085,13 +1102,14 @@ document.addEventListener('click', e => {
   if (t.dataset.share) { shareGrant(byId(t.dataset.share)); return; }
   if (t.dataset.save) { toggleSave(t.dataset.save); return; }
   if (t.dataset.open) { document.querySelectorAll('.modal.on').forEach(closeModal); openGrant(t.dataset.open); return; }
-  if (t.dataset.k) { page = 1; const s = F[t.dataset.k], v = t.dataset.v; s.has(v) ? s.delete(v) : s.add(v); quick = null; render(); return; }
+  if (t.dataset.k) { page = 1; const s = F[t.dataset.k], v = t.dataset.v; if (!s.has(v)) tev('filter/' + t.dataset.k + '/' + slug(v), LABEL[v] || v); s.has(v) ? s.delete(v) : s.add(v); quick = null; render(); return; }
   if (t.dataset.quick) { page = 1; const id = t.dataset.quick; const wasOn = quick === id; for (const k in F) F[k].clear(); quick = null;
-    if (!wasOn) { quick = id; const fn = QUICK.find(x => x[0] === id)[2]; if (fn) fn(); } render(); return; }
+    if (!wasOn) { tev('quick/' + id); quick = id; const fn = QUICK.find(x => x[0] === id)[2]; if (fn) fn(); } render(); return; }
   if (t.dataset.rm) { page = 1; const k = t.dataset.rm; if (k === 'saved') onlySaved = false; else if (k === 'q') { q = ''; $('#q').value = ''; } else if (k === 'quick') quick = null; else { F[k].delete(t.dataset.v); quick = null; } render(); return; }
   if (t.hasAttribute('data-close-sheet')) { closeAll(); return; }
 });
-$('#q').addEventListener('input', e => { q = e.target.value.trim(); page = 1; if (view !== 'find') { location.hash = 'find'; } render(); });
+let qT, qLast = ''; $('#q').addEventListener('input', e => { q = e.target.value.trim(); page = 1; if (view !== 'find') { location.hash = 'find'; } render();
+  clearTimeout(qT); qT = setTimeout(() => { const t = q.toLowerCase().slice(0, 40); if (t.length >= 3 && t !== qLast) { qLast = t; tev('search/' + slug(t), t); } }, 1500); });
 $('#sort').addEventListener('change', e => { sort = e.target.value; page = 1; store.set('wdn-sort', sort); render(); });
 $('#uncT').addEventListener('click', () => { hideUnc = !hideUnc; store.set('wdn-hide-unc', hideUnc); page = 1; render(); });
 document.querySelectorAll('[data-home]').forEach(a => a.addEventListener('click', e => {
@@ -1154,6 +1172,14 @@ window.addEventListener('hashchange', fromHash);
 /* Welcome strip for visitors arriving from a shared link (?s=share). Shown once per visit, nothing stored. */
 if (new URLSearchParams(location.search).get('s') === 'share') $('#welcome').hidden = false;
 $('#welX').addEventListener('click', () => { $('#welcome').hidden = true; });
+/* One-tap pulse: asked once per browser, on a later visit after someone has clicked through to a funder. */
+(() => { const pl = store.get('wdn-pulse', {}); if (pl.clicked && !pl.done && pl.clicked < new Date().toISOString().slice(0, 10)) $('#pulse').hidden = false; })();
+$('#pulse').addEventListener('click', e => { const b = e.target.closest('[data-pulse]'); if (!b) return; const v = b.dataset.pulse;
+  tev('pulse/' + v, v); store.set('wdn-pulse', { done: v });
+  if (v === 'dismissed') { $('#pulse').hidden = true; return; }
+  $('#pulse').innerHTML = `<p>${v === 'yes' ? 'Brilliant, thank you. Good luck with it!' : 'Thanks for telling us. New opportunities are added every week.'} <a href="#about" data-out="Pulse story">${v === 'yes' ? 'Tell us your story' : 'See how to get ready'}</a></p>`;
+  if (v !== 'yes') $('#pulse a').href = '#ready';
+  setTimeout(() => { $('#pulse').hidden = true; }, 6000); });
 let gcLast = window.gcPath();
 window.addEventListener('hashchange', () => { const pth = window.gcPath(); if (pth === gcLast) return; gcLast = pth; try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: pth }); } catch (e) {} });
 $('.skip').addEventListener('click', e => { e.preventDefault(); $('#content').focus(); scrollTo(0, 0); });
