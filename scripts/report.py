@@ -70,7 +70,7 @@ def build(ym, total, hits, refs, locs, grants):
          f'- **{ev.get("eligibility-checked", 0):,}** eligibility checks',
          f'- **{ev.get("save", 0):,}** opportunities saved',
          f'- **{ev.get("share-listing", 0) + ev.get("share-saved", 0):,}** shares (listings and saved lists)',
-         f'- **{ev.get("instagram", 0):,}** clicks to Instagram, **{ev.get("ticket-click", 0):,}** to events, **{ev.get("agency-click", 0):,}** to the agency', '']
+         f'- **{ev.get("instagram", 0):,}** clicks to Instagram, **{ev.get("ticket-click", 0):,}** to events, **{ev.get("agency-click", 0):,}** to the agency, **{ev.get("partner-enquiry", 0):,}** partner enquiries', '']
     p = group.get('pulse', {})
     if sum(v for k, v in p.items() if k != 'dismissed'):
         answered = {k: v for k, v in p.items() if k != 'dismissed'}
