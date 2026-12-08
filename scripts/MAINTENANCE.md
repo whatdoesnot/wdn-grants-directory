@@ -9,6 +9,9 @@ Do not touch `content/about.md`, `content/events.json`, `content/copy.md`, `acce
 1. Clone the repo and work on `main`. build.py expects `grants.json` and `index.html` in its parent folder, which is the repo root.
 2. **Start with the unconfirmed listings.** Entries with status "Check dates" or `checked: false` are shown on the site with an "Unconfirmed" or "Unverified" label. Each week, try to confirm as many as you can: set the right status (Open, Closing soon, Upcoming, Invite only), put the next round's timing in `deadline` and `date`, and set `checked: true` once verified against the funder's own page. Never guess dates to clear the label. In the summary, list how many are still unconfirmed and which ones changed.
 3. Then re-check every other entry against current information, using web search and the funder's own pages where you can reach them:
+   - Funder websites are on this environment's allowed list, so open each listing's page directly first. Some sites (for example Arts Council England, london.gov.uk and some councils) answer automated requests with 403 or "not found" even when the page exists: for those, use a web search limited to the funder's own site. Never try to get round a site's bot check.
+   - If a listing's link really has moved (search shows a new address on the funder's site), update `link` and `source`.
+   - When you add a funder whose website isn't reachable, list its address in your summary so the owner can allow it.
    - Is it still running? Is the status right (Open / Closing soon / Upcoming / Check dates / Invite only)?
    - Is the deadline or round right? `date` is the ISO closing date, or null if it's rolling or not yet announced.
    - Are the amount and the eligibility right?

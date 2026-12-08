@@ -722,7 +722,7 @@
   "cat": "Community",
   "desc": "Accessible entry-level funding for projects that bring people together and build community. CICs are usually eligible. Individuals cannot apply.",
   "how": "Apply online. Decisions usually take about 12 weeks.",
-  "link": "https://www.tnlcommunityfund.org.uk/funding/programmes/national-lottery-awards-for-all-england",
+  "link": "https://www.tnlcommunityfund.org.uk/funding/funding-programmes/national-lottery-awards-for-all-england",
   "checked": true,
   "note": "Scotland, Wales and Northern Ireland run separate versions.",
   "structures": [
@@ -745,8 +745,8 @@
   "matchRequired": false,
   "incomeMax": null,
   "openTrusting": null,
-  "lastChecked": "2026-12-04",
-  "source": "https://www.tnlcommunityfund.org.uk/funding/programmes/national-lottery-awards-for-all-england",
+  "lastChecked": "2026-12-08",
+  "source": "https://www.tnlcommunityfund.org.uk/funding/funding-programmes/national-lottery-awards-for-all-england",
   "condition": "",
   "boroughs": []
  },
@@ -769,7 +769,7 @@
   "cat": "Community",
   "desc": "Larger, longer-term funding for voluntary and community organisations, including CICs.",
   "how": "Start with a short online idea form, then a full application if invited.",
-  "link": "https://www.tnlcommunityfund.org.uk/funding/programmes/reaching-communities-england",
+  "link": "https://www.tnlcommunityfund.org.uk/funding/funding-programmes/reaching-communities-england",
   "checked": true,
   "note": "Demand is very high, so the chance of funding is lower than usual. Talk to the fund before asking for more than £500k.",
   "structures": [
@@ -793,7 +793,7 @@
   "incomeMax": null,
   "openTrusting": null,
   "lastChecked": "2026-12-04",
-  "source": "https://www.tnlcommunityfund.org.uk/funding/programmes/reaching-communities-england",
+  "source": "https://www.tnlcommunityfund.org.uk/funding/funding-programmes/reaching-communities-england",
   "condition": "",
   "boroughs": [],
   "change": "Decision time ~40 weeks; very high demand",
@@ -3954,7 +3954,7 @@
   "cat": "Community",
   "desc": "When developers build, councils collect a levy and part of it (Neighbourhood CIL) must be spent on what local people want. Examples: Southwark allocates through ward councillors, Lambeth's Community Connections Fund (£4m, Brixton, Stockwell, Waterloo, North Lambeth), Kensington & Chelsea's NCIL round.",
   "how": "Search your council's site for 'neighbourhood CIL' or ask your ward councillor how projects get picked.",
-  "link": "https://www.lambeth.gov.uk/planning-building-control/neighbourhood-cil",
+  "link": "https://www.lambeth.gov.uk/planning-building-control/developer-contributions/community-infrastructure-levy-cil/neighbourhood-cil",
   "source": "https://www.rbkc.gov.uk/ncil",
   "effort": 2,
   "effortWhy": "Usually a council form plus showing local support."
