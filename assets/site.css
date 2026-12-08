@@ -622,6 +622,8 @@ footer .fmore a{display:inline-block;padding:4px 0}
 .dl .ck{color:var(--mute)}
 .tags .gem{background:none;color:#ff6b88;border:1px solid #ff6b88;font-weight:600}
 .tags .gem::before{content:"✦ ";font-size:.9em}
+.tags .wmn{color:#c9a7ff;border:1px solid #c9a7ff;font-weight:600}
+.tags .wmn::before{content:"♀ ";font-size:.9em}
 @media(max-width:360px){.money{flex-wrap:wrap}}
 .otabs:has(#tabNew[hidden]){background:none;border:0;padding:0}
 .otabs:has(#tabNew[hidden]) #tabDl{background:none;color:var(--ink);padding-left:0;cursor:default}

@@ -36,6 +36,7 @@ def validate(d):
         if g.get('effort') not in (1, 2, 3): errs.append(f'{t}: effort must be 1-3')
         if g.get('openTrusting') not in (None, True): errs.append(f'{t}: openTrusting must be true or null')
         if g.get('gem') not in (None, True, False): errs.append(f'{t}: gem must be true or false')
+        if g.get('women') not in (None, True, False): errs.append(f'{t}: women must be true or false')
         if g.get('amountShort') is not None and not (isinstance(g['amountShort'], str) and 0 < len(g['amountShort']) <= 28): errs.append(f'{t}: amountShort must be 1-28 characters')
         if g.get('change') and not g.get('changedOn'): errs.append(f'{t}: change needs changedOn')
         for k in ('date', 'lastChecked', 'added', 'changedOn'):

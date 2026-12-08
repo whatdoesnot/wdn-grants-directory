@@ -322,7 +322,8 @@
   "lastChecked": "2026-12-08",
   "source": "https://prsfoundation.com/funding-support/funding-music-creators/",
   "condition": "you are a woman or gender-diverse music creator",
-  "boroughs": []
+  "boroughs": [],
+  "women": true
  },
  {
   "title": "Open Fund for Music Creators",
@@ -5034,5 +5035,270 @@
   "source": "https://www.culturecroydon.com/apply-now-gigs-grants-scheme-2026-27/",
   "effort": 1,
   "effortWhy": "Short emailed form."
+ },
+ {
+  "kind": "grant",
+  "fundingType": "prize",
+  "checked": true,
+  "lastChecked": "2026-12-08",
+  "added": "2026-12-08",
+  "women": true,
+  "openTrusting": null,
+  "matchRequired": false,
+  "decisionWeeks": null,
+  "incomeMax": null,
+  "structureNote": "",
+  "boroughs": [],
+  "note": "",
+  "date": "2027-01-11",
+  "max": 5000,
+  "effortWhy": "Free, and you send pages you've already written.",
+  "title": "Women's Prize Discoveries 2027",
+  "funder": "Women's Prize Trust",
+  "amount": "£5,000 bursary + agent offer",
+  "deadline": "11 January 2027",
+  "status": "Open",
+  "elig": [
+   "Creatives",
+   "Individual"
+  ],
+  "structures": [
+   "individual",
+   "sole_trader"
+  ],
+  "reach": "UK",
+  "area": "UK and Ireland",
+  "cat": "Literature",
+  "needs": [
+   "development"
+  ],
+  "desc": "Free writer development programme for unpublished, unagented women writing fiction in the UK and Ireland. Send the opening of your novel (up to 10,000 words); it doesn't need to be finished. The winner gets a £5,000 bursary and an offer of representation from Curtis Brown, and one writer wins a course scholarship worth £2,000.",
+  "how": "Free to enter on the Women's Prize website. Submit your opening pages and a short synopsis.",
+  "link": "https://womensprize.com/writers/discoveries/",
+  "source": "https://womensprize.com/discoveries-launches-for-2027/",
+  "condition": "you are a woman, unpublished and unagented, living in the UK or Ireland",
+  "effort": 1
+ },
+ {
+  "kind": "grant",
+  "fundingType": "prize",
+  "checked": true,
+  "lastChecked": "2026-12-08",
+  "added": "2026-12-08",
+  "women": true,
+  "openTrusting": null,
+  "matchRequired": false,
+  "decisionWeeks": null,
+  "incomeMax": null,
+  "structureNote": "",
+  "boroughs": [],
+  "note": "The 2026 round closed 7 January 2026. 2027 dates weren't published when checked.",
+  "date": null,
+  "max": 0,
+  "effortWhy": "Opening chapters and a synopsis.",
+  "title": "Lucy Cavendish Fiction Prize",
+  "funder": "Lucy Cavendish College, Cambridge",
+  "amount": "Prize + agent and publisher exposure",
+  "deadline": "Usually early January · 2027 round not yet announced",
+  "status": "Check dates",
+  "elig": [
+   "Creatives",
+   "Individual"
+  ],
+  "structures": [
+   "individual",
+   "sole_trader"
+  ],
+  "reach": "UK",
+  "area": "UK, Ireland and Channel Islands",
+  "cat": "Literature",
+  "needs": [
+   "development"
+  ],
+  "desc": "Long-running prize for unpublished novels by women and non-binary writers aged 18+, judged on an opening extract and synopsis. Shortlisted writers are read by leading agents and publishers.",
+  "how": "Enter online via the college website. The 2026 round charged £12, with sponsored free places for writers on low incomes.",
+  "link": "https://www.lucy.cam.ac.uk/fictionprize",
+  "source": "https://www.lucy.cam.ac.uk/how-to-enter-fiction-prize",
+  "condition": "you are a woman or non-binary writer living in the UK, Ireland or the Channel Islands",
+  "effort": 1
+ },
+ {
+  "kind": "grant",
+  "fundingType": "prize",
+  "checked": true,
+  "lastChecked": "2026-12-08",
+  "added": "2026-12-08",
+  "women": true,
+  "openTrusting": null,
+  "matchRequired": false,
+  "decisionWeeks": null,
+  "incomeMax": null,
+  "structureNote": "",
+  "boroughs": [],
+  "note": "Prize amounts vary by award and year (around £1,000–£2,000). Check the entry fee and rules when the 2027 call opens.",
+  "date": null,
+  "max": 0,
+  "effortWhy": "Upload images of your work online.",
+  "title": "Women in Art Prize",
+  "funder": "Women in Art Prize CIC",
+  "amount": "Cash prizes, exhibition and residencies",
+  "deadline": "2027 entries open 8 March 2027",
+  "status": "Upcoming",
+  "gem": true,
+  "elig": [
+   "Creatives",
+   "Individual"
+  ],
+  "structures": [
+   "individual",
+   "sole_trader"
+  ],
+  "reach": "UK",
+  "area": "UK (London-based prize)",
+  "cat": "Visual Arts",
+  "needs": [
+   "development"
+  ],
+  "desc": "London-based annual prize for emerging women painters, photographers, sculptors, illustrators and printmakers living in the UK. Includes awards for artists 25 and under, 65 and over, a residency for artists 40+, and an award for a woman artist of African and Caribbean heritage. Finalists are exhibited.",
+  "how": "Register on the prize website to hear when entries open on International Women's Day.",
+  "link": "https://womeninartprizecic.com/",
+  "source": "https://womeninartprizecic.com/prize",
+  "condition": "you are an emerging woman artist living and working in the UK",
+  "effort": 1
+ },
+ {
+  "kind": "grant",
+  "fundingType": "grant",
+  "checked": true,
+  "lastChecked": "2026-12-08",
+  "added": "2026-12-08",
+  "women": true,
+  "openTrusting": null,
+  "matchRequired": false,
+  "decisionWeeks": null,
+  "incomeMax": null,
+  "structureNote": "",
+  "boroughs": [],
+  "note": "The page gives two different deadlines, so confirm before applying. Current LDE London members can't apply.",
+  "date": null,
+  "max": 1500,
+  "effortWhy": "CV plus one reference.",
+  "title": "LDE London Micro Grants",
+  "funder": "Les Dames d'Escoffier London",
+  "amount": "Up to £1,500 + mentoring",
+  "deadline": "Check with LDE London: its page shows both 20 Nov 2026 and 15 Jan 2027",
+  "status": "Check dates",
+  "gem": true,
+  "elig": [
+   "Individual"
+  ],
+  "structures": [
+   "individual",
+   "sole_trader"
+  ],
+  "reach": "UK",
+  "area": "UK and Ireland (London network)",
+  "cat": "Enterprise & other support",
+  "needs": [
+   "development",
+   "startup"
+  ],
+  "desc": "Small grants with optional mentoring from a London network of women leaders in food, drink and hospitality. For women 18+ studying, working or building a business in food, beverage or hospitality.",
+  "how": "Apply on the LDE London website with your CV and one reference or short supporting statement.",
+  "link": "https://www.lesdameslondon.org/microgrants",
+  "source": "https://www.lesdameslondon.org/microgrants",
+  "condition": "you are a woman working, studying or building a business in food, drink or hospitality",
+  "effort": 1
+ },
+ {
+  "kind": "grant",
+  "fundingType": "grant",
+  "checked": true,
+  "lastChecked": "2026-12-08",
+  "added": "2026-12-08",
+  "women": true,
+  "openTrusting": null,
+  "matchRequired": false,
+  "decisionWeeks": null,
+  "incomeMax": null,
+  "structureNote": "",
+  "boroughs": [],
+  "note": "",
+  "date": null,
+  "max": 75000,
+  "effortWhy": "Competitive national competition with a detailed application.",
+  "title": "Women in Innovation Awards",
+  "funder": "Innovate UK",
+  "amount": "Up to £75,000 + business support",
+  "deadline": "2025/26 round closed 4 Feb 2026 · next round not yet announced",
+  "status": "Check dates",
+  "elig": [
+   "LTD"
+  ],
+  "structures": [
+   "ltd",
+   "cic_shares"
+  ],
+  "reach": "UK",
+  "area": "UK",
+  "cat": "Enterprise & other support",
+  "needs": [
+   "startup",
+   "project"
+  ],
+  "desc": "Grants and a year of tailored support for women founders leading innovative UK-registered businesses. Open to any sector, including creative businesses with a genuinely new product or service.",
+  "how": "Apply on the Innovation Funding Service when the next round opens. Previous rounds opened in late autumn.",
+  "link": "https://iuk-business-connect.org.uk/programme/women-in-innovation/",
+  "source": "https://www.ukri.org/opportunity/women-in-innovation-awards-2025-to-2026/",
+  "condition": "you are a woman founder of a UK-registered company",
+  "effort": 3
+ },
+ {
+  "kind": "grant",
+  "fundingType": "grant",
+  "checked": true,
+  "lastChecked": "2026-12-08",
+  "added": "2026-12-08",
+  "women": true,
+  "openTrusting": null,
+  "matchRequired": false,
+  "decisionWeeks": null,
+  "incomeMax": null,
+  "structureNote": "",
+  "boroughs": [],
+  "note": "",
+  "date": null,
+  "max": 10000,
+  "effortWhy": "",
+  "title": "Rosa – Voices from the Frontline",
+  "funder": "Rosa (UK fund for women and girls)",
+  "amount": "Up to £10,000 over 18 months",
+  "deadline": "Round 9 closed 16 Nov 2026 · usually opens each autumn",
+  "status": "Check dates",
+  "elig": [
+   "Charity",
+   "CIC",
+   "Community group",
+   "Non-profit"
+  ],
+  "structures": [
+   "charity",
+   "cio",
+   "cic_guarantee",
+   "ltd_nonprofit",
+   "unincorporated"
+  ],
+  "reach": "UK",
+  "area": "UK",
+  "cat": "Community",
+  "needs": [
+   "project"
+  ],
+  "desc": "Grants for women-led organisations campaigning and advocating for women and girls, so women with lived experience can push for change. Rosa also runs Stand With Us and the Rise Fund for organisations led by and for Black and minoritised women.",
+  "how": "Apply via Rosa's website when the next round opens.",
+  "link": "https://rosauk.org/our-programmes/voices-from-the-frontline/",
+  "source": "https://rosauk.org/2026/10/06/applications-open-for-rosas-voices-from-the-frontline-fund-2026/",
+  "condition": "your organisation is women-led and works for women and girls",
+  "effort": 2
  }
 ]

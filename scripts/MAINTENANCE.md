@@ -53,6 +53,7 @@ Optional fields:
 - `note`: text
 - `added`, `change`, `changedOn`: as described above
 - `gem`: true for small or little-known pots you won't find in most directories (shown as "Hidden gem", with its own quick pick). Keep adding these: livery companies, borough Giving schemes, Neighbourhood CIL, artform benevolent funds and travel bursaries.
+- `women`: true when the opportunity is only for women (including ones that also welcome non-binary or gender-diverse people). Shown as a "For women" tag with its own quick pick. The owners want this list to grow: each week, look for new women-only funds, prizes and bursaries, especially in London and the arts.
 
 ## First Monday of each month: "Unlock in numbers"
 
